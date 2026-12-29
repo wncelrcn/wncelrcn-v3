@@ -1,4 +1,3 @@
-/** Reading order shared by the mobile and desktop hero lockups. Doodles count as items. */
 export const heroTokens = [
   "I",
   "turn",
@@ -15,7 +14,6 @@ export const heroTokens = [
 
 export type HeroToken = (typeof heroTokens)[number];
 
-/** Desktop line slices of `heroTokens`: "I … ideas" / "into … people" / "actually use." */
 export const desktopLines = [
   heroTokens.slice(0, 5),
   heroTokens.slice(5, 9),
@@ -25,12 +23,10 @@ export const desktopLines = [
 export const HERO_START = 0.2;
 export const HERO_STAGGER = 0.13;
 
-/** When the nth item in reading order starts to rise. */
 export function heroItemAt(n: number) {
   return HERO_START + n * HERO_STAGGER;
 }
 
-/** Delay passed into HeartPencil / Gears. Their timelines are unchanged. */
 export function doodleDelay(token: "heart" | "gears") {
   const at = heroItemAt(heroTokens.indexOf(token));
   return token === "gears" ? at + 0.35 : at;

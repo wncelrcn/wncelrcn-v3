@@ -1,4 +1,3 @@
-/** Homepage featured grid slot. Cover picture comes later; not a Project highlight tile. */
 export interface FeaturedSlot {
   id: string;
   title?: string;
@@ -47,7 +46,6 @@ export function projectLinkLabel(link: ProjectLink): string {
   return link.label ?? PROJECT_LINK_LABELS[link.kind];
 }
 
-/** Dummy modal fields until real copy replaces them on the Project record. */
 function placeholderModal(): Pick<Project, "techStack" | "description" | "links" | "media"> {
   return {
     techStack: "React, Supabase, Gemini",

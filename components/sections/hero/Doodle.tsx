@@ -1,9 +1,5 @@
 import type { ReactNode } from "react";
 
-/**
- * Fixed-width spacer for a hero doodle. Sizes are in em so the gap stays
- * font-independent and scales with the headline. Children render at 1em.
- */
 export function Doodle({
   children,
   width,
@@ -12,13 +8,9 @@ export function Doodle({
   offsetY = 0,
 }: {
   children: ReactNode;
-  /** Width of the gap the doodle sits in, in em. */
   width: number;
-  /** Rendered art height, in em. */
   height: number;
-  /** Rotation in degrees. */
   rotate: number;
-  /** Vertical nudge from the line's optical center, in em. */
   offsetY?: number;
 }) {
   return (

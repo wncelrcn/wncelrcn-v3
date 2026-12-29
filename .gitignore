@@ -44,3 +44,5 @@ next-env.d.ts
 # verification runtime and local proof artifacts
 .cursor/skills/verify-portfolio/.run/
 .cursor/skills/verify-portfolio/artifacts/
+
+mockups/

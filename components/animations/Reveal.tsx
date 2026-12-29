@@ -11,7 +11,6 @@ interface RevealProps {
   y?: number;
 }
 
-/** Fades and rises its children in on mount. Skips motion when reduced-motion is requested. */
 export function Reveal({ children, className, delay = 0, y = 24 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
 

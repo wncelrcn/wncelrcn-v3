@@ -3,10 +3,10 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { prefersReducedMotion } from "@/lib/animations/prefers-reduced-motion";
 
-const TYPE_SPEED = 70; // ms per character while typing
-const DELETE_SPEED = 40; // ms per character while deleting
-const HOLD = 1600; // ms to hold a completed word before deleting
-const PAUSE = 400; // ms pause between words
+const TYPE_MS = 70;
+const DELETE_MS = 40;
+const HOLD_MS = 1600;
+const PAUSE_MS = 400;
 
 function subscribeReducedMotion(callback: () => void) {
   const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -14,11 +14,6 @@ function subscribeReducedMotion(callback: () => void) {
   return () => mq.removeEventListener("change", callback);
 }
 
-/**
- * Cycles through `words`, typing each out, holding, deleting, and moving to the
- * next — with a blinking caret. Falls back to the first word (static) under
- * reduced-motion.
- */
 export function Typewriter({ words }: { words: string[] }) {
   const reduced = useSyncExternalStore(
     subscribeReducedMotion,
@@ -35,7 +30,7 @@ export function Typewriter({ words }: { words: string[] }) {
     const current = words[wordIndex % words.length];
 
     if (!deleting && text === current) {
-      const t = setTimeout(() => setDeleting(true), HOLD);
+      const t = setTimeout(() => setDeleting(true), HOLD_MS);
       return () => clearTimeout(t);
     }
 
@@ -43,7 +38,7 @@ export function Typewriter({ words }: { words: string[] }) {
       const t = setTimeout(() => {
         setDeleting(false);
         setWordIndex((i) => (i + 1) % words.length);
-      }, PAUSE);
+      }, PAUSE_MS);
       return () => clearTimeout(t);
     }
 
@@ -52,7 +47,7 @@ export function Typewriter({ words }: { words: string[] }) {
         setText((prev) =>
           deleting ? current.slice(0, prev.length - 1) : current.slice(0, prev.length + 1),
         ),
-      deleting ? DELETE_SPEED : TYPE_SPEED,
+      deleting ? DELETE_MS : TYPE_MS,
     );
     return () => clearTimeout(t);
   }, [text, deleting, wordIndex, words, reduced]);

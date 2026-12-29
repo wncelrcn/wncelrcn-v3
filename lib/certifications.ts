@@ -13,7 +13,6 @@ export function certificationCta(certification: Certification): string {
   return certification.cta ?? VIEW_CERTIFICATION_LABEL;
 }
 
-/** Dummy credential URL until a real Certification link replaces it on the record. */
 const PLACEHOLDER_HREF = "https://example.com/certification";
 
 const PLACEHOLDER_TITLE = "Exploratory Data Analysis for Machine Learning";
@@ -27,7 +26,6 @@ function cert(id: string, issuer: string): Certification {
   };
 }
 
-/** Twelve dummy cards matching Figma Desktop-6. Fill real fields on each record later. */
 export const certifications: Certification[] = [
   cert("cert-1", "IBM"),
   cert("cert-2", "IBM"),

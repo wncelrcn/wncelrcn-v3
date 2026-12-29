@@ -4,7 +4,6 @@ import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { loopWhenVisible } from "@/components/sections/hero/loop";
 
-/** `delay`: seconds before the pencil lifts to start the first stroke. */
 export function HeartPencil({ delay = 0 }: { delay?: number }) {
   const ref = useRef<SVGSVGElement>(null);
 
@@ -19,7 +18,6 @@ export function HeartPencil({ delay = 0 }: { delay?: number }) {
         if (strokes.length !== 2 || !pencil) return;
 
         const lengths = strokes.map((p) => p.getTotalLength() + 1);
-        // The Figma pose has the pencil tip resting where the last stroke ends.
         const rest = strokes[1].getPointAtLength(lengths[1] - 1);
         const tipAt = (path: SVGPathElement, at: number) => {
           const pt = path.getPointAtLength(at);

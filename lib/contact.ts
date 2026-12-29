@@ -1,11 +1,9 @@
 export interface SocialLink {
   label: string;
   href: string;
-  icon: string; // path under /public
+  icon: string;
 }
 
-// NOTE: hrefs are best-guess from the handles/name in the design.
-// GitHub is confirmed (wncelrcn); confirm the others before publishing.
 export const socials: SocialLink[] = [
   {
     label: "Wince Larcen Rivano",

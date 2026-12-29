@@ -1,10 +1,6 @@
 import { Section } from "@/components/layout/Section";
 import { Reveal } from "@/components/animations/Reveal";
 
-/**
- * Shared shell for standalone pages from `siteRoutes` until their real content
- * is designed. Reuses the site's section rhythm and type scale.
- */
 export function PagePlaceholder({
   title,
   description,

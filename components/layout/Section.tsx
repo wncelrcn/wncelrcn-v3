@@ -2,10 +2,6 @@ import { type ReactNode } from "react";
 import { Container } from "@/components/layout/Container";
 import { cn } from "@/lib/utils";
 
-/**
- * A page section with consistent vertical rhythm and a centered content column.
- * Pass `id` to make it an anchor target for the nav.
- */
 export function Section({
   id,
   children,

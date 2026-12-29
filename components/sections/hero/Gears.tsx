@@ -4,7 +4,6 @@ import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { loopWhenVisible } from "@/components/sections/hero/loop";
 
-/** Hub (in viewBox units) and signed seconds-per-turn for each `[data-gear]`, in DOM order. */
 const GEARS = [
   { origin: "19.736 83.012", turn: 12 },
   { origin: "84.82 104.232", turn: 12 },
@@ -12,7 +11,6 @@ const GEARS = [
   { origin: "129.331 93.647", turn: -12 },
 ];
 
-/** `delay`: seconds the gears sit still before spinning up to speed. */
 export function Gears({ delay = 0 }: { delay?: number }) {
   const ref = useRef<SVGSVGElement>(null);
 

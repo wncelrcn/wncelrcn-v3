@@ -10,7 +10,6 @@ import { cn } from "@/lib/utils";
 const NAV_BUTTON =
   "absolute top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-accent-surface/90 text-ink opacity-0 transition-[opacity,scale] group-hover:opacity-100 focus-visible:opacity-100 active:scale-[0.96] disabled:invisible pointer-coarse:hidden";
 
-/** Swipeable photo card for one award. Scroll-snap does the paging; the buttons only scroll the track. */
 export function AwardPhotos({ event, photos }: { event: string; photos: AwardPhoto[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);

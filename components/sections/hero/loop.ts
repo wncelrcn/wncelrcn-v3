@@ -2,11 +2,6 @@
 
 import { gsap } from "@/lib/animations/gsap";
 
-/**
- * Runs `build` only while motion is allowed and `el` is actually rendered.
- * The hero renders a mobile and a desktop lockup; the breakpoint condition
- * re-runs this when the viewport crosses md so the visible copy animates.
- */
 export function loopWhenVisible(el: Element, build: () => void) {
   const mm = gsap.matchMedia();
   mm.add(
