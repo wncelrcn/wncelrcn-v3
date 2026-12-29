@@ -7,7 +7,6 @@ function paragraphText(runs: AboutRun[]) {
       switch (run.kind) {
         case "company":
           return companyById(run.id).name;
-        case "spark":
         case "build":
           return "";
         case "text":
@@ -118,22 +117,22 @@ describe("About Me", () => {
     }
   });
 
-  it("places the spark between who and the flowing designer phrase", () => {
+  it("frames the designer phrase and marks the builder phrase", () => {
     expect(aboutMe[0].map((run) => run.kind)).toEqual([
       "text",
-      "spark",
       "em",
       "text",
       "build",
       "em",
       "text",
     ]);
-    expect(aboutMe[0][2]).toEqual({
+    expect(aboutMe[0][1]).toEqual({
       kind: "em",
       text: "thinks like a designer",
       flow: true,
+      frame: true,
     });
-    expect(aboutMe[0][5]).toEqual({
+    expect(aboutMe[0][4]).toEqual({
       kind: "em",
       text: "builds with intention",
       flow: true,

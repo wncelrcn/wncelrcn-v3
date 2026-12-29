@@ -4,11 +4,8 @@ import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { loopWhenVisible } from "@/components/sections/hero/loop";
 
-/** Grip, in viewBox units. The hammer turns around this point. */
 const GRIP = "168 88";
-/** Feet. The body squashes toward the ground on the strike. */
 const FEET = "90 144";
-/** Midpoint of the two eyes. */
 const EYES = "90 78";
 
 export function BuildMark() {

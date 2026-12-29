@@ -1,4 +1,3 @@
-/** Lines cycled by the typewriter after "I'm " in the About section intro. */
 export const typewriterRoles: string[] = [
   "an AI Engineer",
   "a Builder",
@@ -7,35 +6,28 @@ export const typewriterRoles: string[] = [
   "a Lifelong Learner",
 ];
 
-/** A job under a Company. Title in sans; meta is the serif-italic period • location • type line. */
 export interface Role {
   id: string;
   title: string;
   meta: string;
 }
 
-/** An employer grouping on Work Experience: name, logo, then one or more Roles. */
 export interface Company {
   id: string;
   name: string;
   logo: string;
-  /** Crop the mark to a rounded square. Each surface picks its own radius. */
   rounded?: boolean;
-  /** Show the whole file. A wordmark on a square canvas gets clipped by the default cover fit. */
   contain?: boolean;
-  /** Site opened from an About Me mention. The Work Experience name is not a link. */
   href?: string;
   roles: Role[];
 }
 
-/** A degree or course of study under an Institution, with optional italic highlight bullets. */
 export interface Program {
   id: string;
   title: string;
   details?: string[];
 }
 
-/** A school grouping on Education: name, logo, then one or more Programs. */
 export interface Institution {
   id: string;
   name: string;
@@ -130,20 +122,16 @@ export const education: Institution[] = [
   },
 ];
 
-/** A slice of an About Me paragraph: plain text, serif-italic emphasis, the thinking spark, or a Company mention. */
 export type AboutRun =
   | { kind: "text"; text: string }
-  | { kind: "em"; text: string; flow?: true; blue?: true }
-  | { kind: "spark" }
+  | { kind: "em"; text: string; flow?: true; blue?: true; frame?: true }
   | { kind: "build" }
   | { kind: "company"; id: string };
 
-/** About Me body. Company mentions resolve through `companyById`. */
 export const aboutMe: AboutRun[][] = [
   [
     { kind: "text", text: "I\u2019m an engineer who " },
-    { kind: "spark" },
-    { kind: "em", text: "thinks like a designer", flow: true },
+    { kind: "em", text: "thinks like a designer", flow: true, frame: true },
     { kind: "text", text: " and " },
     { kind: "build" },
     { kind: "em", text: "builds with intention", flow: true },

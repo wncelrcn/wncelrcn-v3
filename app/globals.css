@@ -69,30 +69,6 @@
   }
 }
 
-.mark-frame {
-  opacity: 0;
-}
-
-.mark-frame:first-child {
-  opacity: 1;
-}
-
-.mark-spark {
-  animation: spark-frame 1.6s linear infinite;
-  animation-delay: calc(var(--i) * 0.2s - 1.6s);
-}
-
-@keyframes spark-frame {
-  0%,
-  12.4% {
-    opacity: 1;
-  }
-  12.5%,
-  100% {
-    opacity: 0;
-  }
-}
-
 @keyframes stream {
   from {
     background-position: 100% 50%;
@@ -164,17 +140,5 @@
     color: var(--color-ink);
     background-image: none;
     -webkit-text-fill-color: currentColor;
-  }
-
-  .mark-spark {
-    animation: none;
-  }
-
-  .mark-frame {
-    opacity: 0;
-  }
-
-  .mark-frame:first-child {
-    opacity: 1;
   }
 }
