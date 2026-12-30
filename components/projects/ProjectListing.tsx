@@ -13,20 +13,22 @@ export function ProjectListing({
       type="button"
       aria-haspopup="dialog"
       onClick={() => onOpen(project.id)}
-      className="grid w-full items-center gap-6 rounded-[30px] bg-accent-surface px-8 py-10 text-left shadow-card transition-transform duration-300 hover:-translate-y-1 active:scale-[0.96] md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.4fr)_50px] md:px-14 md:py-16"
+      className="plate relative grid min-h-[calc(var(--cell)*4)] w-full content-center gap-y-tick p-cell text-left transition-shadow duration-300 hover:[--line:var(--ink)] md:grid-cols-[calc(var(--cell)*5)_calc(var(--cell)*8)] md:items-center md:gap-x-cell md:py-tick"
     >
-      <span className="text-[clamp(1.75rem,4vw,48px)] leading-none font-semibold text-balance">
+      <span className="pr-cell text-[max(28px,calc(var(--cell)*0.5))] leading-[round(up,1.2em,var(--tick))] font-semibold text-balance md:pr-0">
         {project.title}
       </span>
-      <span className="flex min-w-0 flex-col gap-2">
+      <span className="flex min-w-0 flex-col">
         {project.tagline ? (
-          <span className="font-serif text-[clamp(1rem,2vw,24px)] italic">{project.tagline}</span>
+          <span className="font-serif text-entry italic">{project.tagline}</span>
         ) : null}
         {project.blurb ? (
-          <span className="text-[clamp(1rem,2vw,24px)] leading-snug text-pretty">{project.blurb}</span>
+          <span className="text-entry text-pretty">{project.blurb}</span>
         ) : null}
       </span>
-      <ArrowUpRight className="size-8 justify-self-end md:size-[50px]" aria-hidden />
+      <span className="absolute top-0 right-0 flex size-(--tap) items-center justify-center md:border-b md:border-l md:border-(--guide)">
+        <ArrowUpRight className="size-6" strokeWidth={1.5} aria-hidden />
+      </span>
     </button>
   );
 }

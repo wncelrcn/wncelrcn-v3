@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import {
   featuredProjects,
@@ -8,8 +10,8 @@ import {
 } from "@/lib/projects";
 
 describe("featuredProjects", () => {
-  it("reserves five homepage grid slots", () => {
-    expect(featuredProjects).toHaveLength(5);
+  it("reserves six homepage grid slots", () => {
+    expect(featuredProjects).toHaveLength(6);
   });
 
   it("uses unique ids", () => {
@@ -19,7 +21,7 @@ describe("featuredProjects", () => {
 });
 
 describe("projects", () => {
-  it("lists six highlights then three listings", () => {
+  it("lists six highlights then nine listings from newest to oldest", () => {
     expect(projectHighlights.map((project) => project.title)).toEqual([
       "Airphabets",
       "Kusho'",
@@ -28,8 +30,18 @@ describe("projects", () => {
       "SanKa",
       "MindMap",
     ]);
-    expect(projectListings).toHaveLength(3);
-    expect(projects).toHaveLength(9);
+    expect(projectListings.map((project) => project.title)).toEqual([
+      "AdSafeCare",
+      "AI Scheduling Agent",
+      "MetroWatch",
+      "NeuroView",
+      "Breast Cancer Diagnosis",
+      "EcoTrack",
+      "Presenza",
+      "Wizzy",
+      "ClassMate",
+    ]);
+    expect(projects).toHaveLength(15);
   });
 
   it("uses unique ids", () => {
@@ -58,10 +70,42 @@ describe("projects", () => {
     }
   });
 
-  it("does not share links or media arrays across records", () => {
+  it("gives every project a tech stack and a real description", () => {
+    for (const project of projects) {
+      expect(project.techStack?.length).toBeGreaterThan(0);
+      expect(project.description?.length).toBeGreaterThan(0);
+    }
+    expect(JSON.stringify(projects)).not.toMatch(/lorem ipsum/i);
+  });
+
+  it("points every link at a specific page", () => {
+    for (const link of projects.flatMap((project) => project.links ?? [])) {
+      expect(link.href).toMatch(/^https:\/\//);
+      expect(link.href).not.toBe("https://github.com");
+    }
+  });
+
+  it("does not share links or media across records", () => {
     const [first, second] = projects;
     expect(first.links).not.toBe(second.links);
     expect(first.media).not.toBe(second.media);
+  });
+});
+
+describe("project media", () => {
+  it("gives every project a demo or figures", () => {
+    for (const project of projects) expect(project.media, project.title).toBeDefined();
+  });
+
+  it("plays a demo for every highlight", () => {
+    expect(projectHighlights.every((project) => project.media?.kind === "demo")).toBe(true);
+  });
+
+  it("points at files that exist", () => {
+    for (const { media } of projects) {
+      const files = media?.kind === "demo" ? media.clips.flatMap((clip) => [clip.video, clip.poster]) : (media?.figures.map((figure) => figure.src) ?? []);
+      for (const file of files) expect(existsSync(path.join(process.cwd(), "public", file)), file).toBe(true);
+    }
   });
 });
 

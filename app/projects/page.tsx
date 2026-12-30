@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Section } from "@/components/layout/Section";
 import { ProjectsIndex } from "@/components/projects/ProjectsIndex";
 import { getSiteRoute } from "@/lib/site-routes";
 
@@ -11,9 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
-  return (
-    <Section>
-      <ProjectsIndex />
-    </Section>
-  );
+  return <ProjectsIndex />;
 }
