@@ -8,10 +8,10 @@ This is the third version of my portfolio. I'm an engineer who thinks like a des
 
 - **AI Engineer** at [GoTymeX](https://www.gotyme.com/gotyme-x), building custom AI systems for the business.
 - **Co-Founder** of Neko Labs, where we build and ship our own products.
-- Finishing a **BS in Computer Science, specializing in Machine Learning**, at Mapúa Malayan Colleges Laguna.
 
 ## Before this
 
+- **BS in Computer Science, specializing in Machine Learning**, Summa Cum Laude, at Mapúa Malayan Colleges Laguna
 - AI Engineer Rookie at [GoTyme Bank](https://www.gotyme.com.ph/)
 - Frontend Dev Trainee and UI/UX Designer at Codebility
 - Software Engineering Fellow at Headstarter AI
