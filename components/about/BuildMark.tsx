@@ -76,7 +76,7 @@ export function BuildMark() {
       ref={ref}
       aria-hidden
       viewBox="0 0 260 164"
-      className="mx-[0.12em] inline-block overflow-visible align-[-0.22em] text-spark"
+      className="mx-[0.12em] inline-block overflow-visible align-[-0.22em] text-ink"
       style={{ height: "1.15em", width: "auto" }}
     >
       <g data-body fill="currentColor">
@@ -88,7 +88,7 @@ export function BuildMark() {
         <rect x="107" y="120" width="11" height="24" />
         <rect x="129" y="120" width="11" height="24" />
       </g>
-      <g data-eyes fill="var(--color-page-from)">
+      <g data-eyes fill="var(--color-page)">
         <rect x="51" y="67" width="11" height="22" />
         <rect x="118" y="67" width="11" height="22" />
       </g>

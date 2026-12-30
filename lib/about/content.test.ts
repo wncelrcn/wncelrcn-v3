@@ -22,71 +22,40 @@ function paragraphText(runs: AboutRun[]) {
 }
 
 describe("Work Experience", () => {
-  it("lists companies in frame order", () => {
-    expect(workExperience.map((company) => company.name)).toEqual([
-      "GoTymeX",
-      "Neko Labs",
-      "GoTyme Bank",
-      "Codebility",
-      "Headstarter AI",
+  it("lists current companies first, then past ones", () => {
+    expect(workExperience.map(({ name, current = false }) => [name, current])).toEqual([
+      ["GoTymeX", true],
+      ["Neko Labs", true],
+      ["GoTyme Bank", false],
+      ["Codebility", false],
+      ["Headstarter", false],
     ]);
   });
 
-  it("lists the current AI Engineer role under GoTymeX", () => {
-    const gotymex = workExperience[0];
-    expect(gotymex).toMatchObject({
-      name: "GoTymeX",
-      logo: "/figma/tymex-logo.png",
-      rounded: true,
-      contain: true,
-    });
-    expect(gotymex.roles).toEqual([
-      {
-        id: "gotymex-ai-engineer",
-        title: "AI Engineer",
-        meta: "Oct 2026 - Present • Ho Chi Minh City, Vietnam • Full-time",
-      },
-    ]);
-  });
-
-  it("keeps the internship on GoTyme Bank", () => {
-    const bank = workExperience[2];
-    expect(bank.name).toBe("GoTyme Bank");
-    expect(bank.roles.map((role) => role.title)).toEqual(["AI Engineer Rookie"]);
-  });
-
-  it("gives every company a logo and at least one role with a meta line", () => {
+  it("marks a company as current exactly when its dates run to the present", () => {
     for (const company of workExperience) {
-      expect(company.logo.startsWith("/figma/")).toBe(true);
-      expect(company.roles.length).toBeGreaterThan(0);
-      for (const role of company.roles) {
-        expect(role.meta.length).toBeGreaterThan(0);
-      }
+      expect(company.dates.endsWith("Present")).toBe(company.current ?? false);
     }
   });
 
-  it("lists each company with a single role", () => {
+  it("gives every company a logo, role, type, place and dates", () => {
     for (const company of workExperience) {
-      expect(company.roles).toHaveLength(1);
+      expect(company.logo.startsWith("/figma/")).toBe(true);
+      for (const field of [company.role, company.type, company.place, company.dates]) {
+        expect(field.length).toBeGreaterThan(0);
+      }
     }
   });
 });
 
 describe("Education", () => {
-  it("contains only Mapúa Malayan Colleges Laguna", () => {
-    expect(education.map((institution) => institution.name)).toEqual([
-      "Mapúa Malayan Colleges Laguna",
-    ]);
-  });
-
-  it("lists one program with a logo and highlight bullets", () => {
-    const mapua = education[0];
-    expect(mapua.logo).toBe("/figma/mmcl-logo.png");
-    expect(mapua.programs).toHaveLength(1);
-    expect(mapua.programs[0].title.length).toBeGreaterThan(0);
-    expect(mapua.programs[0].details?.[0]).toBe(
-      "Graduating as Summa Cum Laude (1.155 GWA)",
-    );
+  it("contains only Mapúa Malayan Colleges Laguna with its degree and honors", () => {
+    expect(education).toHaveLength(1);
+    expect(education[0]).toMatchObject({
+      name: "Mapúa Malayan Colleges Laguna",
+      degree: "BS in Computer Science with Specialization in Machine Learning",
+      honors: "Summa Cum Laude, 1.155 GWA",
+    });
   });
 
   it("does not include ACM or JPCS", () => {
@@ -129,28 +98,23 @@ describe("About Me", () => {
     expect(aboutMe[0][1]).toEqual({
       kind: "em",
       text: "thinks like a designer",
-      flow: true,
       frame: true,
     });
     expect(aboutMe[0][4]).toEqual({
       kind: "em",
       text: "builds with intention",
-      flow: true,
     });
     expect(aboutMe[1][1]).toEqual({
       kind: "em",
       text: "craft, clarity, and how things feel to use",
-      flow: true,
     });
     expect(aboutMe[2][1]).toEqual({
       kind: "em",
       text: "AI Engineer",
-      blue: true,
     });
     expect(aboutMe[3][1]).toEqual({
       kind: "em",
       text: "Co-Founder",
-      blue: true,
     });
   });
 
@@ -165,17 +129,8 @@ describe("About Me", () => {
 });
 
 describe("About content ids", () => {
-  it("are unique across companies, institutions, roles, and programs", () => {
-    const companyIds = workExperience.map((company) => company.id);
-    const roleIds = workExperience.flatMap((company) => company.roles.map((role) => role.id));
-    const institutionIds = education.map((institution) => institution.id);
-    const programIds = education.flatMap((institution) =>
-      institution.programs.map((program) => program.id),
-    );
-
-    expect(new Set(companyIds).size).toBe(companyIds.length);
-    expect(new Set(roleIds).size).toBe(roleIds.length);
-    expect(new Set(institutionIds).size).toBe(institutionIds.length);
-    expect(new Set(programIds).size).toBe(programIds.length);
+  it("are unique across companies and institutions", () => {
+    const ids = [...workExperience, ...education].map((entry) => entry.id);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 });
