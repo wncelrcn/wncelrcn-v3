@@ -2,6 +2,7 @@
 
 import { Fragment, useRef } from "react";
 import { Container } from "@/components/layout/Container";
+import { AngleGuide } from "@/components/layout/MatGuides";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { prefersReducedMotion } from "@/lib/animations/prefers-reduced-motion";
 import { Doodle } from "@/components/sections/hero/Doodle";
@@ -73,19 +74,20 @@ export function Hero() {
   );
 
   return (
-    <section className="relative flex min-h-[calc(100dvh-4.5rem)] items-center md:min-h-[calc(100dvh-5.5rem)]">
-      <Container className="w-full py-16 md:py-24">
+    <section className="hero-sheet relative">
+      <AngleGuide />
+      <Container className="relative md:pl-cell">
         <div ref={ref}>
           <h1
             data-hero
-            className="text-[clamp(2.5rem,12vw,3.75rem)] leading-[1.15] font-medium tracking-[-0.01em] md:hidden"
+            className="-ml-[0.04em] text-display font-medium tracking-[-0.01em] md:hidden"
           >
             <HeroTokens tokens={heroTokens} frames={doodleFrames.mobile} />
           </h1>
 
           <h1
             data-hero
-            className="mx-auto hidden w-fit text-display font-medium tracking-[-0.01em] md:block"
+            className="-ml-[0.04em] hidden w-fit text-display font-medium tracking-[-0.01em] md:block"
           >
             {desktopLines.map((line) => (
               <span key={line[0]} className="block whitespace-nowrap">

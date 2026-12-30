@@ -5,73 +5,75 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { Container } from "@/components/layout/Container";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { navLinks } from "@/lib/site-routes";
-import { cn } from "@/lib/utils";
 
 export function Nav() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
 
   return (
-    <header className="sticky top-0 z-50 pt-4 md:pt-6">
-      <Container className="relative">
-        <nav className="flex h-14 items-center justify-between rounded-full bg-accent-surface px-5 shadow-pill md:h-16 md:px-8">
+    <header className="sticky top-0 z-50 h-(--header) bg-page after:absolute after:inset-x-0 after:top-full after:h-px after:bg-(--guide)">
+      <Container className="h-full">
+        <nav className="flex h-full items-center justify-between shadow-[1px_0_0_var(--guide)]">
           <Link
             href="/"
             onClick={() => setOpen(false)}
-            className="inline-block text-lg font-medium tracking-tight transition-[opacity,scale] hover:opacity-70 active:scale-[0.96] md:text-2xl"
+            className="flex h-full items-center text-2xl font-semibold tracking-[-0.02em] transition-opacity hover:opacity-70"
           >
             Wince Larcen
           </Link>
 
-          <ul className="hidden items-center gap-4 text-base md:flex">
-            {navLinks.map((link) => (
-              <li key={link.label}>
-                <Link
-                  href={link.href}
-                  className={cn(
-                    "inline-flex items-center px-3 py-2.5 transition-[opacity,scale] hover:opacity-60 active:scale-[0.96]",
-                    pathname === link.href && "font-medium underline decoration-1 underline-offset-4",
-                  )}
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-
-          <button
-            type="button"
-            onClick={() => setOpen((o) => !o)}
-            aria-label={open ? "Close menu" : "Open menu"}
-            aria-expanded={open}
-            className="-mr-1 flex size-10 items-center justify-center transition-transform active:scale-[0.9] md:hidden"
-          >
-            {open ? <X className="size-6" /> : <Menu className="size-6" />}
-          </button>
-        </nav>
-
-        {open && (
-          <div className="absolute inset-x-6 top-full z-50 mt-2 animate-menu-in rounded-3xl bg-accent-surface p-2 shadow-pill motion-reduce:animate-none md:hidden">
-            <ul className="flex flex-col">
+          <div className="flex h-full items-center">
+            <ul className="mr-3 hidden h-full text-lg md:flex lg:mr-5">
               {navLinks.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    onClick={() => setOpen(false)}
-                    className={cn(
-                      "block rounded-2xl px-4 py-3 text-base transition-colors hover:bg-black/5",
-                      pathname === link.href && "font-medium",
-                    )}
+                    aria-current={pathname === link.href ? "page" : undefined}
+                    className="flex h-full items-center px-3 decoration-1 underline-offset-4 hover:underline aria-[current=page]:font-medium aria-[current=page]:underline lg:px-4"
                   >
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
+
+            <ThemeToggle />
+
+            <button
+              type="button"
+              onClick={() => setOpen((o) => !o)}
+              aria-label={open ? "Close menu" : "Open menu"}
+              aria-expanded={open}
+              className="flex h-full w-[calc(var(--cell)*2)] items-center justify-center border-l border-(--guide) md:hidden"
+            >
+              {open ? <X className="size-6" /> : <Menu className="size-6" />}
+            </button>
           </div>
-        )}
+        </nav>
       </Container>
+
+      {open && (
+        <div className="absolute inset-x-0 top-full mt-px animate-menu-in border-b border-(--guide) bg-page motion-reduce:animate-none md:hidden">
+          <Container>
+            <ul className="divide-y divide-(--guide)">
+              {navLinks.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    aria-current={pathname === link.href ? "page" : undefined}
+                    className="flex h-14 items-center text-lg aria-[current=page]:font-medium aria-[current=page]:underline aria-[current=page]:underline-offset-4"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Container>
+        </div>
+      )}
     </header>
   );
 }

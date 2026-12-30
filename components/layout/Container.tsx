@@ -9,7 +9,7 @@ export function Container({
   className?: string;
 }) {
   return (
-    <div className={cn("mx-auto w-full max-w-[1440px] px-6 md:px-12 lg:px-[135px]", className)}>
+    <div className={cn("ml-(--edge) w-[calc(var(--cols)*var(--cell))]", className)}>
       {children}
     </div>
   );

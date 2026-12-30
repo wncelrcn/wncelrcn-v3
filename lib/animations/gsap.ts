@@ -1,8 +1,9 @@
 "use client";
 
 import { gsap } from "gsap";
+import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { useGSAP } from "@gsap/react";
 
-gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(useGSAP, MotionPathPlugin);
 
-export { gsap, useGSAP };
+export { gsap, MotionPathPlugin, useGSAP };
