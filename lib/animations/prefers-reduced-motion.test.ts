@@ -1,7 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { prefersReducedMotion } from "@/lib/animations/prefers-reduced-motion";
 
-// Minimal fake of window.matchMedia returning a fixed `matches`.
 const fakeMatchMedia = (matches: boolean) =>
   ((query: string) => ({ matches, media: query })) as unknown as typeof window.matchMedia;
 

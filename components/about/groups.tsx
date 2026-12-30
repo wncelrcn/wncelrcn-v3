@@ -6,103 +6,111 @@ import { Reveal } from "@/components/animations/Reveal";
 import { cn } from "@/lib/utils";
 import { education, workExperience, type Company, type Institution } from "@/lib/about/content";
 
-function GroupLogo({
+const ROW =
+  "grid grid-cols-[calc(var(--tick)*7)_minmax(0,1fr)] gap-x-[calc(var(--tick)*2)] text-lead md:grid-cols-[var(--cell)_minmax(0,1fr)_auto] md:gap-x-cell xl:h-cell xl:items-center xl:gap-x-0";
+
+const WORK_COLUMNS =
+  "xl:grid-cols-[var(--cell)_calc(var(--cell)*3)_calc(var(--cell)*4)_calc(var(--cell)*3)_calc(var(--cell)*3)_calc(var(--cell)*3)]";
+
+const EDUCATION_COLUMNS =
+  "xl:grid-cols-[var(--cell)_calc(var(--cell)*7)_calc(var(--cell)*5)_calc(var(--cell)*4)]";
+
+const groups = [
+  workExperience.filter((company) => company.current),
+  workExperience.filter((company) => !company.current),
+];
+
+function Logo({
   src,
-  rounded,
   contain,
+  backing,
+  className,
 }: {
   src: string;
-  rounded?: boolean;
   contain?: boolean;
+  backing?: boolean;
+  className: string;
 }) {
   return (
     <Image
       src={src}
       alt=""
-      width={50}
-      height={50}
+      width={140}
+      height={140}
       className={cn(
-        "size-[50px] shrink-0",
+        "size-[calc(var(--tick)*7)] md:size-(--cell) xl:row-span-1 xl:size-[calc(var(--tick)*3)]",
         contain ? "object-contain" : "object-cover",
-        rounded && "rounded-[10px]",
+        backing && "bg-white p-[4px]",
+        className,
       )}
     />
   );
 }
 
-function GroupShell({
-  name,
-  logo,
-  rounded,
-  contain,
-  children,
-}: {
-  name: string;
-  logo: string;
-  rounded?: boolean;
-  contain?: boolean;
-  children: ReactNode;
-}) {
+function Name({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className="grid grid-cols-[50px_minmax(0,1fr)] gap-x-6">
-      <div className="relative">
-        <GroupLogo src={logo} rounded={rounded} contain={contain} />
-        <span
-          aria-hidden
-          className="absolute top-[50px] left-1/2 h-[32px] w-7 -translate-x-px rounded-bl-[10px] border-b border-l border-ink"
-        />
-      </div>
-      <div>
-        <p className="flex min-h-[50px] items-center font-medium text-ink">{name}</p>
-        <div className="mt-4 flex flex-col gap-5">{children}</div>
-      </div>
-    </div>
-  );
-}
-
-export function CompanyGroup({ company }: { company: Company }) {
-  return (
-    <GroupShell
-      name={company.name}
-      logo={company.logo}
-      rounded={company.rounded}
-      contain={company.contain}
+    <h3
+      className={cn(
+        "text-[clamp(1.25rem,1.95vw,1.75rem)] leading-[round(up,1.1em,var(--tick))] font-semibold tracking-[-0.01em]",
+        className,
+      )}
     >
-      {company.roles.map((role) => (
-        <div key={role.id}>
-          <p className="font-medium text-ink">{role.title}</p>
-          <p className="mt-1 font-serif text-muted-ink italic">{role.meta}</p>
-        </div>
-      ))}
-    </GroupShell>
+      {children}
+    </h3>
   );
 }
 
-export function InstitutionGroup({ institution }: { institution: Institution }) {
+function CompanyRow({ company }: { company: Company }) {
   return (
-    <GroupShell name={institution.name} logo={institution.logo}>
-      {institution.programs.map((program) => (
-        <div key={program.id}>
-          <p className="font-medium text-ink">{program.title}</p>
-          {program.details && (
-            <ul className="mt-2 list-disc space-y-1 pl-5 font-serif text-muted-ink italic marker:text-muted-ink">
-              {program.details.map((detail) => (
-                <li key={detail}>{detail}</li>
-              ))}
-            </ul>
-          )}
-        </div>
-      ))}
-    </GroupShell>
+    <li className={cn(ROW, WORK_COLUMNS)}>
+      <Logo src={company.logo} contain={company.contain} className="row-span-4 md:row-span-2" />
+      <Name>{company.name}</Name>
+      <p className="md:col-start-2 md:row-start-2 xl:col-start-auto xl:row-start-auto">
+        {company.role}
+      </p>
+      <p className="text-muted-ink md:col-start-3 md:row-start-2 md:text-right xl:contents xl:text-left">
+        <span>{company.type}</span>
+        <span className="xl:hidden">, </span>
+        <span>{company.place}</span>
+      </p>
+      <p className="tabular-nums md:col-start-3 md:row-start-1 md:text-right xl:col-start-auto xl:row-start-auto">
+        {company.dates}
+      </p>
+    </li>
+  );
+}
+
+function InstitutionRow({ institution }: { institution: Institution }) {
+  return (
+    <li className={cn(ROW, EDUCATION_COLUMNS)}>
+      <Logo src={institution.logo} backing={institution.backing} className="row-span-3" />
+      <Name className="md:col-span-2 xl:col-span-1">{institution.name}</Name>
+      <p className="text-pretty md:col-span-2 xl:col-span-1 xl:pr-cell">{institution.degree}</p>
+      <p className="text-muted-ink md:col-span-2 xl:col-span-1 xl:text-right">
+        {institution.honors}
+      </p>
+    </li>
+  );
+}
+
+function RowGroup({ children }: { children: ReactNode }) {
+  return (
+    <ul className="flex flex-col gap-y-[calc(var(--tick)*3)] py-cell shadow-[inset_0_1px_0_var(--guide)] xl:gap-y-0">
+      {children}
+    </ul>
   );
 }
 
 export function WorkExperiencePanel() {
   return (
-    <div className="flex flex-col gap-10 text-entry">
-      {workExperience.map((company, index) => (
-        <Reveal key={company.id} delay={index * 0.1} y={16}>
-          <CompanyGroup company={company} />
+    <div className="shadow-[0_1px_0_var(--guide)]">
+      {groups.map((companies, index) => (
+        <Reveal key={index} delay={index * 0.1} y={16}>
+          <RowGroup>
+            {companies.map((company) => (
+              <CompanyRow key={company.id} company={company} />
+            ))}
+          </RowGroup>
         </Reveal>
       ))}
     </div>
@@ -111,12 +119,12 @@ export function WorkExperiencePanel() {
 
 export function EducationPanel() {
   return (
-    <div className="flex flex-col gap-10 text-entry">
-      {education.map((institution, index) => (
-        <Reveal key={institution.id} delay={index * 0.1} y={16}>
-          <InstitutionGroup institution={institution} />
-        </Reveal>
-      ))}
-    </div>
+    <Reveal className="shadow-[0_1px_0_var(--guide)]" y={16}>
+      <RowGroup>
+        {education.map((institution) => (
+          <InstitutionRow key={institution.id} institution={institution} />
+        ))}
+      </RowGroup>
+    </Reveal>
   );
 }

@@ -8,7 +8,7 @@ import { observeOnce } from "@/lib/animations/when-visible";
 import { prefersReducedMotion } from "@/lib/animations/prefers-reduced-motion";
 import { cn } from "@/lib/utils";
 import { BuildMark } from "@/components/about/BuildMark";
-import { ThinkingSpark } from "@/components/about/ThinkingSpark";
+import { SelectionFrame } from "@/components/about/SelectionFrame";
 import {
   aboutMe,
   companyById,
@@ -16,29 +16,10 @@ import {
   type Company,
 } from "@/lib/about/content";
 
-function Em({
-  children,
-  flow,
-  blue,
-}: {
-  children: ReactNode;
-  flow?: true;
-  blue?: true;
-}) {
-  return (
-    <em
-      className={cn(
-        "font-serif italic",
-        flow && "animate-stream text-stream motion-reduce:animate-none",
-        blue && "text-spark",
-      )}
-    >
-      {children}
-    </em>
-  );
+function Em({ children }: { children: ReactNode }) {
+  return <em className="animate-stream font-serif leading-none italic text-stream">{children}</em>;
 }
 
-/** Inline logo + underlined name. With a Company site it opens in a new tab; without, hover only. */
 function CompanyMention({ company }: { company: Company }) {
   const logo = (
     <Image
@@ -50,7 +31,6 @@ function CompanyMention({ company }: { company: Company }) {
       className={cn(
         "mr-[0.3em] ml-[0.1em] inline-block size-[1.25em] align-[-0.3em]",
         company.contain ? "object-contain" : "object-cover",
-        company.rounded && "rounded-[0.2em]",
       )}
     />
   );
@@ -97,14 +77,14 @@ function Runs({ runs }: { runs: AboutRun[] }) {
     switch (run.kind) {
       case "text":
         return <Fragment key={index}>{run.text}</Fragment>;
-      case "em":
-        return (
-          <Em key={index} flow={run.flow} blue={run.blue}>
+      case "em": {
+        const em = (
+          <Em key={index}>
             {run.text}
           </Em>
         );
-      case "spark":
-        return <ThinkingSpark key={index} />;
+        return run.frame ? <SelectionFrame key={index}>{em}</SelectionFrame> : em;
+      }
       case "build":
         return <BuildMark key={index} />;
       case "company":
@@ -155,9 +135,13 @@ export function AboutMePanel() {
   );
 
   return (
-    <div ref={ref} className="flex flex-col gap-[1.2em] text-prose text-ink">
+    <div ref={ref} className="relative top-(--prose-shift) flex flex-col gap-(--prose-line) text-prose text-ink">
       {aboutMe.map((runs, index) => (
-        <p key={index} data-about-line>
+        <p
+          key={index}
+          data-about-line
+          className="text-pretty has-data-selection-frame:relative has-data-selection-frame:z-10"
+        >
           <Runs runs={runs} />
         </p>
       ))}

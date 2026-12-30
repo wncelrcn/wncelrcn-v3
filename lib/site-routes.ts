@@ -6,7 +6,6 @@ export interface SiteRoute {
   metaDescription: string;
 }
 
-/** Nav labels, paths, and placeholder copy for standalone pages. */
 export const siteRoutes: SiteRoute[] = [
   {
     label: "Projects",
@@ -26,7 +25,7 @@ export const siteRoutes: SiteRoute[] = [
     label: "Awards",
     slug: "awards",
     title: "Awards",
-    description: "Placeholder award rows until the real list replaces them.",
+    description: "Hackathons and competitions, and what we built to get there.",
     metaDescription: "Awards and honors earned by Wince Larcen Rivano.",
   },
 ];
@@ -42,7 +41,6 @@ export function getSiteRoute(slug: string): SiteRoute | undefined {
 
 const dedicatedSlugs = new Set(["projects", "certifications", "awards"]);
 
-/** Params for `app/[slug]`. Dedicated routes like `/projects` are excluded. */
 export function getSlugPageParams() {
   return siteRoutes
     .filter((route) => !dedicatedSlugs.has(route.slug))

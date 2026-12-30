@@ -1,6 +1,4 @@
 #!/usr/bin/env bash
-# Launch, check, and stop an isolated wncelrcn-v3 dev server.
-# Cleanup stops this run's process group and deletes its .next-verify directory and .run state. It never deletes artifacts.
 set -euo pipefail
 
 SKILL_DIR="$(cd "$(dirname "$0")/.." && pwd)"

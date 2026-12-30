@@ -1,9 +1,9 @@
 "use client";
 
 import { gsap } from "gsap";
+import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { useGSAP } from "@gsap/react";
 
-// Register plugins exactly once. Importing this module anywhere ensures useGSAP is available.
-gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(useGSAP, MotionPathPlugin);
 
-export { gsap, useGSAP };
+export { gsap, MotionPathPlugin, useGSAP };

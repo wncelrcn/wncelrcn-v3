@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
+import { themeScript } from "@/lib/theme";
+import { MatGuides, Ruler } from "@/components/layout/MatGuides";
 import { Nav } from "@/components/sections/Nav";
 import { Footer } from "@/components/sections/Footer";
 
@@ -31,10 +33,16 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${instrumentSans.variable} ${instrumentSerif.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="min-h-svh">
-        <div className="flex min-h-svh flex-col">
-          <div className="bg-page flex-1">
+        <div className="sheet bg-blueprint relative isolate flex min-h-svh flex-col">
+          <MatGuides />
+          <Ruler side="top" />
+          <div className="flex-1">
             <Nav />
             <main>{children}</main>
           </div>

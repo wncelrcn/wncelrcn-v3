@@ -1,30 +1,28 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import { useEffect, useRef, type ComponentType, type SVGProps } from "react";
 import {
-  ChevronLeft,
-  ChevronRight,
   FileText,
-  FolderGit2,
   Globe,
   NotebookPen,
   PenTool,
   Presentation,
   X,
 } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { prefersReducedMotion } from "@/lib/animations/prefers-reduced-motion";
+import { GitHubMark } from "@/components/projects/GitHubMark";
+import { ProjectDemo } from "@/components/projects/ProjectDemo";
+import { ProjectFigures } from "@/components/projects/ProjectFigures";
 import {
   projectLinkLabel,
   type Project,
   type ProjectLinkKind,
 } from "@/lib/projects";
 
-const LINK_ICONS: Record<ProjectLinkKind, LucideIcon> = {
-  github: FolderGit2,
+const LINK_ICONS: Record<ProjectLinkKind, ComponentType<SVGProps<SVGSVGElement>>> = {
+  github: GitHubMark,
   live: Globe,
   figma: PenTool,
   slides: Presentation,
@@ -173,29 +171,29 @@ export function ProjectModal({
         <div
           ref={cardRef}
           role="document"
-          className="relative grid max-h-[min(90dvh,720px)] w-full max-w-[1118px] overflow-hidden rounded-[30px] bg-accent-surface md:grid-cols-2"
+          className="relative grid max-h-[min(90dvh,768px)] w-full plate overflow-hidden max-md:grid-rows-[auto_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)] md:w-[calc(var(--cell)*15)] md:grid-cols-[calc(var(--cell)*7)_calc(var(--cell)*8)]"
           onClick={(event) => event.stopPropagation()}
         >
           <button
             type="button"
             onClick={requestClose}
-            className="absolute top-3 right-3 z-10 flex size-10 items-center justify-center rounded-full bg-accent-surface/90 text-ink transition-[transform,opacity] hover:opacity-70 active:scale-[0.96] md:top-4 md:right-4"
+            className="plate absolute top-0 right-0 z-10 flex size-(--tap) items-center justify-center text-ink hover:[--line:var(--ink)]"
             aria-label="Close project"
           >
             <X className="size-6" />
           </button>
-          <div className="flex min-h-0 flex-col gap-8 overflow-y-auto px-8 py-10 md:gap-10 md:px-16 md:py-16">
+          <div className="scroll-slim flex min-h-0 flex-col gap-cell overflow-y-auto overscroll-contain p-cell pr-[calc(var(--cell)-14px)]">
             <h2
               data-modal-chunk
               id={`project-modal-${project.id}`}
-              className="text-[clamp(1.75rem,4vw,48px)] leading-none font-semibold text-balance"
+              className="text-title font-semibold"
             >
               {project.title}
             </h2>
             {project.techStack ? (
               <p
                 data-modal-chunk
-                className="font-serif text-[clamp(1.1rem,2vw,24px)] italic"
+                className="font-serif text-entry italic"
               >
                 {project.techStack}
               </p>
@@ -203,13 +201,13 @@ export function ProjectModal({
             {project.description ? (
               <p
                 data-modal-chunk
-                className="text-[clamp(1rem,1.6vw,20px)] leading-normal whitespace-pre-line text-pretty"
+                className="text-lead whitespace-pre-line text-pretty"
               >
                 {project.description}
               </p>
             ) : null}
             {project.links?.length ? (
-              <ul data-modal-chunk className="flex flex-col gap-3">
+              <ul data-modal-chunk className="flex flex-col">
                 {project.links.map((link) => {
                   const Icon = LINK_ICONS[link.kind];
                   return (
@@ -230,54 +228,26 @@ export function ProjectModal({
             ) : null}
           </div>
 
-          <MediaWell key={project.id} title={project.title} media={project.media ?? []} />
+          <MediaWell key={project.id} project={project} />
         </div>
       ) : null}
     </dialog>
   );
 }
 
-function MediaWell({ title, media }: { title: string; media: string[] }) {
-  const [index, setIndex] = useState(0);
-
-  const current = media[index];
-  const canPage = media.length > 1;
+function MediaWell({ project }: { project: Project }) {
+  const { media, title } = project;
 
   return (
     <div
       data-modal-media
-      className="relative order-first h-[36svh] max-h-[280px] shrink-0 bg-faint-ink md:order-none md:h-full md:max-h-none md:min-h-[min(580px,calc(90dvh-2rem))]"
+      className={cn(
+        "relative order-first shrink-0 bg-ink/25 md:order-none md:h-full md:max-h-none md:min-h-[min(round(up,560px,var(--cell)),calc(90dvh-2rem))]",
+        media?.kind === "figures" ? "h-[54svh] max-h-[460px]" : "h-[46svh] max-h-[400px]",
+      )}
     >
-      {current ? (
-        <Image
-          src={current}
-          alt={`${title} screenshot ${index + 1}`}
-          fill
-          className="object-cover outline outline-1 -outline-offset-1 outline-black/10"
-          sizes="(min-width: 768px) 50vw, 100vw"
-        />
-      ) : null}
-
-      {canPage ? (
-        <>
-          <button
-            type="button"
-            onClick={() => setIndex((value) => (value - 1 + media.length) % media.length)}
-            className="absolute top-1/2 left-3 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-accent-surface/90 text-ink transition-transform active:scale-[0.96]"
-            aria-label="Previous screenshot"
-          >
-            <ChevronLeft className="size-5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setIndex((value) => (value + 1) % media.length)}
-            className="absolute top-1/2 right-3 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-accent-surface/90 text-ink transition-transform active:scale-[0.96]"
-            aria-label="Next screenshot"
-          >
-            <ChevronRight className="size-5" />
-          </button>
-        </>
-      ) : null}
+      {media?.kind === "demo" ? <ProjectDemo title={title} media={media} /> : null}
+      {media?.kind === "figures" ? <ProjectFigures title={title} media={media} /> : null}
     </div>
   );
 }

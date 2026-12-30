@@ -1,11 +1,8 @@
 import { type ReactNode } from "react";
+import { Snap } from "@/components/layout/Snap";
 import { Container } from "@/components/layout/Container";
 import { cn } from "@/lib/utils";
 
-/**
- * A page section with consistent vertical rhythm and a centered content column.
- * Pass `id` to make it an anchor target for the nav.
- */
 export function Section({
   id,
   children,
@@ -18,8 +15,10 @@ export function Section({
   containerClassName?: string;
 }) {
   return (
-    <section id={id} className={cn("py-14 md:py-20", className)}>
-      <Container className={containerClassName}>{children}</Container>
+    <section id={id} className={className}>
+      <Snap>
+        <Container className={cn("py-cell", containerClassName)}>{children}</Container>
+      </Snap>
     </section>
   );
 }

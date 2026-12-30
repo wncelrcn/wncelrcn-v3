@@ -12,7 +12,6 @@ interface ScrollRevealProps {
   delay?: number;
 }
 
-/** Fades and rises its children in when scrolled into view. Skips motion when reduced-motion is requested. */
 export function ScrollReveal({ children, className, y = 40, delay = 0 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
 
