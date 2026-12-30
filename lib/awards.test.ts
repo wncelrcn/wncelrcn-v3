@@ -1,23 +1,22 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { awards } from "@/lib/awards";
 
 describe("awards", () => {
-  it("lists the four placeholder rows from the Awards mockup", () => {
-    expect(awards.map((award) => award.event)).toEqual([
-      "ASEAN AI Hackathon",
-      "Ship or Be Shipped Hackathon",
-      "Byte Forward Hackathon",
-      "DLSU Hackercup",
+  it("lists every award from newest to oldest", () => {
+    expect(awards.map((award) => [award.when, award.event, award.place])).toEqual([
+      ["Dec 2026", "Mapúa Malayan Colleges Laguna", "Summa Cum Laude"],
+      ["Jul 2026", "ASEAN AI Hackathon", "Top 16 Finalist"],
+      ["Dec 2025", "Ship or Be Shipped Hackathon", "Bounty Winner"],
+      ["Oct 2025", "Byte Forward Hackathon", "South Luzon Champion, National Top 6"],
+      ["Mar 2025", "UPLB Warframes: Web Design Competition", "3rd Place"],
+      ["Nov 2024", "CodeChum National Programming Challenge", "5th Place, Group Stage 3"],
     ]);
   });
 
-  it("keeps placeholder months and places on every row", () => {
-    expect(awards.map((award) => [award.when, award.place])).toEqual([
-      ["Month 2026", "Top 16 Finalist"],
-      ["Month 2025", "Bounty Winner"],
-      ["Month 2025", "Award Name"],
-      ["Month 2025", "Award Name"],
-    ]);
+  it("has no placeholder text left", () => {
+    expect(JSON.stringify(awards)).not.toMatch(/Month 20|Award Name|One sentence on/);
   });
 
   it("gives every award a unique id", () => {
@@ -25,9 +24,13 @@ describe("awards", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  it("gives every photo a public path and alt text", () => {
+  it("shows at least one photo for every award", () => {
+    for (const award of awards) expect(award.photos.length, award.event).toBeGreaterThan(0);
+  });
+
+  it("gives every photo a real file and alt text", () => {
     for (const photo of awards.flatMap((award) => award.photos)) {
-      expect(photo.src).toMatch(/^\//);
+      expect(existsSync(path.join(process.cwd(), "public", photo.src)), photo.src).toBe(true);
       expect(photo.alt.trim()).not.toBe("");
     }
   });

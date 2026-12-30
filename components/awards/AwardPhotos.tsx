@@ -7,14 +7,15 @@ import { prefersReducedMotion } from "@/lib/animations/prefers-reduced-motion";
 import type { AwardPhoto } from "@/lib/awards";
 import { cn } from "@/lib/utils";
 
-const NAV_BUTTON =
-  "absolute top-1/2 flex size-10 -translate-y-1/2 items-center justify-center rounded-full bg-accent-surface/90 text-ink opacity-0 transition-[opacity,scale] group-hover:opacity-100 focus-visible:opacity-100 active:scale-[0.96] disabled:invisible pointer-coarse:hidden";
+const CONTROL =
+  "relative flex size-(--tap) shrink-0 cursor-pointer items-center justify-center border-(--guide) text-ink focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ink";
+
+const ARROW = cn(CONTROL, "border-l transition-colors duration-200 hover:bg-ink/6 disabled:cursor-default disabled:text-faint-ink disabled:hover:bg-transparent");
 
 export function AwardPhotos({ event, photos }: { event: string; photos: AwardPhoto[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const count = photos.length;
-  const canPage = count > 1;
 
   function goTo(next: number) {
     const track = trackRef.current;
@@ -30,63 +31,57 @@ export function AwardPhotos({ event, photos }: { event: string; photos: AwardPho
       role="group"
       aria-roledescription="carousel"
       aria-label={`${event} photos`}
-      className="group relative mt-5 aspect-[3/2] w-full shrink-0 overflow-hidden lg:mt-0 rounded-[30px] bg-accent-surface shadow-card lg:w-96"
+      className="plate mt-tick w-full shrink-0 overflow-hidden lg:mt-0 lg:w-[calc(var(--cell)*7)]"
     >
-      {count > 0 ? (
-        <div
-          ref={trackRef}
-          onScroll={(e) =>
-            setIndex(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))
-          }
-          className="flex size-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
+      <div
+        ref={trackRef}
+        onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
+        className="flex aspect-7/5 w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {photos.map((photo, i) => (
+          <div
+            key={photo.src}
+            role="group"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${count}`}
+            className="relative size-full shrink-0 snap-start"
+          >
+            <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 490px, 100vw" className="object-cover" />
+          </div>
+        ))}
+      </div>
+
+      {count > 1 ? (
+        <div className="flex border-t border-(--guide)">
           {photos.map((photo, i) => (
-            <div
+            <button
               key={photo.src}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`${i + 1} of ${count}`}
-              className="relative size-full shrink-0 snap-start"
+              type="button"
+              onClick={() => goTo(i)}
+              aria-label={`Show photo ${i + 1} of ${count}`}
+              aria-current={i === index}
+              className={cn(CONTROL, "group border-r")}
             >
               <Image
                 src={photo.src}
-                alt={photo.alt}
+                alt=""
                 fill
-                sizes="(min-width: 1024px) 384px, 100vw"
-                className="object-cover"
+                sizes="70px"
+                className="object-cover opacity-45 transition-opacity duration-200 group-hover:opacity-80 group-aria-current:opacity-100"
               />
-            </div>
+              <span className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-ink transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-aria-current:scale-x-100 motion-reduce:transition-none" />
+            </button>
           ))}
-        </div>
-      ) : null}
-
-      {canPage ? (
-        <>
-          <button
-            type="button"
-            onClick={() => goTo(index - 1)}
-            disabled={index === 0}
-            aria-label="Previous photo"
-            className={cn(NAV_BUTTON, "left-3")}
-          >
-            <ChevronLeft className="size-5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => goTo(index + 1)}
-            disabled={index === count - 1}
-            aria-label="Next photo"
-            className={cn(NAV_BUTTON, "right-3")}
-          >
-            <ChevronRight className="size-5" />
-          </button>
-          <p
-            aria-live="polite"
-            className="absolute bottom-[18px] left-[18px] rounded-full bg-black/50 px-2.5 py-1 text-xs font-medium text-white tabular-nums"
-          >
+          <p aria-live="polite" className="flex flex-1 items-center justify-center text-sm font-medium text-muted-ink tabular-nums">
             {index + 1} / {count}
           </p>
-        </>
+          <button type="button" onClick={() => goTo(index - 1)} disabled={index === 0} aria-label="Previous photo" className={ARROW}>
+            <ChevronLeft className="size-5" />
+          </button>
+          <button type="button" onClick={() => goTo(index + 1)} disabled={index === count - 1} aria-label="Next photo" className={ARROW}>
+            <ChevronRight className="size-5" />
+          </button>
+        </div>
       ) : null}
     </div>
   );

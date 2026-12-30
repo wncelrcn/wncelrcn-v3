@@ -6,29 +6,29 @@ export function AwardsIndex() {
   return (
     <>
       <ScrollReveal>
-        <h1 className="text-center text-[clamp(2.5rem,6vw,64px)] font-medium text-balance">
+        <h1 className="text-title font-medium">
           Awards
         </h1>
       </ScrollReveal>
 
-      <div className="mt-10 border-b border-black/8 md:mt-12">
+      <div className="mt-cell shadow-[0_1px_0_var(--guide)]">
         {awards.map((award, index) => (
           <ScrollReveal key={award.id} delay={index * 0.08} y={20}>
-            <article className="flex flex-col gap-3 border-t border-black/8 py-10 lg:flex-row lg:items-stretch lg:gap-12">
-              <p className="shrink-0 font-serif lg:pt-1.5 text-[21px] italic text-muted-ink lg:w-[124px]">
+            <article className="flex flex-col gap-y-tick py-cell shadow-[inset_0_1px_0_var(--guide)] lg:flex-row lg:items-stretch lg:gap-x-cell">
+              <p className="shrink-0 font-serif text-entry italic text-muted-ink lg:w-[calc(var(--cell)*2)] lg:leading-[calc(var(--tick)*3)] lg:whitespace-nowrap">
                 {award.when}
               </p>
-              <div className="flex min-w-0 flex-1 flex-col justify-between gap-8">
-                <div className="flex flex-col gap-2.5">
-                  <h2 className="text-[clamp(1.5rem,3vw,34px)] font-medium leading-[1.12] tracking-[-0.34px] text-ink">
+              <div className="flex min-w-0 flex-1 flex-col justify-between gap-tick">
+                <div className="flex flex-col">
+                  <h2 className="text-[clamp(1.5rem,2.4vw,34px)] leading-[calc(var(--tick)*5)] font-medium tracking-[-0.01em] md:leading-[calc(var(--tick)*3)] text-ink">
                     {award.event}
                   </h2>
-                  <p className="font-serif text-[clamp(1.25rem,2vw,28px)] italic leading-[1.2] text-ink">
+                  <p className="font-serif text-subtitle italic text-ink">
                     {award.place}
                   </p>
                 </div>
                 {award.blurb ? (
-                  <p className="max-w-[440px] text-[17px] leading-[1.5] text-muted-ink">
+                  <p className="text-lead text-pretty text-muted-ink">
                     {award.blurb}
                   </p>
                 ) : null}

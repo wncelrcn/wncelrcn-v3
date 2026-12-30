@@ -25,7 +25,7 @@ export const siteRoutes: SiteRoute[] = [
     label: "Awards",
     slug: "awards",
     title: "Awards",
-    description: "Placeholder award rows until the real list replaces them.",
+    description: "Hackathons and competitions, and what we built to get there.",
     metaDescription: "Awards and honors earned by Wince Larcen Rivano.",
   },
 ];
