@@ -27,7 +27,7 @@ export function Typewriter({ words }: { words: string[] }) {
   useEffect(() => {
     if (reduced) return;
 
-    const current = words[wordIndex % words.length];
+    const current = words[wordIndex];
 
     if (!deleting && text === current) {
       const t = setTimeout(() => setDeleting(true), HOLD_MS);

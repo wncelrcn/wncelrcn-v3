@@ -2,9 +2,9 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
-import { loopWhenVisible } from "@/components/sections/hero/loop";
+import { loopWhenDisplayed } from "@/lib/animations/loop-when-displayed";
 
-export function HeartPencil({ delay = 0 }: { delay?: number }) {
+export function HeartPencil({ delay }: { delay: number }) {
   const ref = useRef<SVGSVGElement>(null);
 
   useGSAP(
@@ -12,7 +12,7 @@ export function HeartPencil({ delay = 0 }: { delay?: number }) {
       const svg = ref.current;
       if (!svg) return;
 
-      return loopWhenVisible(svg, () => {
+      return loopWhenDisplayed(svg, () => {
         const strokes = gsap.utils.toArray<SVGPathElement>("[data-stroke]", svg);
         const pencil = svg.querySelector("[data-pencil]");
         if (strokes.length !== 2 || !pencil) return;

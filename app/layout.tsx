@@ -19,7 +19,10 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Wince Larcen Rivano — AI Engineer",
+  title: {
+    default: "Wince Larcen Rivano | AI Engineer",
+    template: "%s | Wince Larcen Rivano",
+  },
   description:
     "I turn great ideas into things people actually use. Portfolio of Wince Larcen M. Rivano, AI Engineer.",
 };

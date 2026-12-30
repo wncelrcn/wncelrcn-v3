@@ -128,7 +128,7 @@ export function LetterSheet({ shape }: { shape: SheetShape }) {
     <svg viewBox={viewBox} preserveAspectRatio={fit} className="ambient absolute inset-0 -z-1 size-full overflow-visible" aria-hidden>
       <g
         className={cn(
-          "transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none",
+          "transition-transform duration-700 ease-glide motion-reduce:transition-none",
           shape === "tall" && "group-aria-pressed/cover:translate-y-[82px]",
         )}
       >

@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
-import { loopWhenVisible } from "@/components/sections/hero/loop";
+import { loopWhenDisplayed } from "@/lib/animations/loop-when-displayed";
 
 const GEARS = [
   { origin: "19.736 83.012", turn: 12 },
@@ -11,7 +11,7 @@ const GEARS = [
   { origin: "129.331 93.647", turn: -12 },
 ];
 
-export function Gears({ delay = 0 }: { delay?: number }) {
+export function Gears({ delay }: { delay: number }) {
   const ref = useRef<SVGSVGElement>(null);
 
   useGSAP(
@@ -19,7 +19,7 @@ export function Gears({ delay = 0 }: { delay?: number }) {
       const svg = ref.current;
       if (!svg) return;
 
-      return loopWhenVisible(svg, () => {
+      return loopWhenDisplayed(svg, () => {
         const spin = gsap.timeline();
         gsap.utils.toArray<SVGPathElement>("[data-gear]", svg).forEach((gear, i) => {
           const { origin, turn } = GEARS[i];

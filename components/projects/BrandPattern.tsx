@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { LetterSheet, type SheetShape } from "@/components/projects/LetterSheet";
-import { listingPatterns, type ListingPatternId } from "@/components/projects/listing-patterns";
-import type { BrandId } from "@/lib/project-brands";
+import { listingPatterns } from "@/components/projects/listing-patterns";
+import type { ProjectId } from "@/lib/projects";
 
 const star = "M0-10C1-3 3-1 10 0 3 1 1 3 0 10-1 3-3 1-10 0-3-1-1-3 0-10Z";
 
@@ -25,9 +25,7 @@ const clouds = [
   [560, 0.8, 0.16, 74],
 ] as const;
 
-export type PatternId = BrandId | ListingPatternId;
-
-const patterns: Record<Exclude<PatternId, "kusho">, ReactNode> = {
+const patterns: Record<Exclude<ProjectId, "kusho">, ReactNode> = {
   ...listingPatterns,
   rippl: (
     <g fill="none" stroke="#3f9a70" strokeWidth={2} transform="translate(400 330)">
@@ -101,7 +99,7 @@ const patterns: Record<Exclude<PatternId, "kusho">, ReactNode> = {
   ),
 };
 
-export function BrandPattern({ id, shape = "tall" }: { id: PatternId; shape?: SheetShape }) {
+export function BrandPattern({ id, shape = "tall" }: { id: ProjectId; shape?: SheetShape }) {
   if (id === "kusho") return <LetterSheet shape={shape} />;
 
   return (

@@ -1,12 +1,41 @@
-import type { Project } from "@/lib/projects";
+import type { BrandId } from "@/lib/project-brands";
+import type { ListingId } from "@/lib/project-media";
 
-type ProjectCopy = Pick<Project, "tagline" | "blurb" | "techStack" | "description" | "links">;
+export type ProjectLinkKind = "github" | "live" | "slides" | "pdf";
+
+export interface ProjectLink {
+  kind: ProjectLinkKind;
+  href: string;
+  label?: string;
+}
+
+export interface ProjectCopy {
+  techStack: string;
+  description: string;
+  links: ProjectLink[];
+}
+
+export interface ListingCopy extends ProjectCopy {
+  tagline: string;
+  blurb: string;
+}
+
+const linkLabels: Record<ProjectLinkKind, string> = {
+  github: "GitHub",
+  live: "Live site",
+  slides: "Slides",
+  pdf: "PDF",
+};
+
+export function projectLinkLabel(link: ProjectLink): string {
+  return link.label ?? linkLabels[link.kind];
+}
 
 function paragraphs(...lines: string[]): string {
   return lines.join("\n\n");
 }
 
-export const projectCopy = {
+export const highlightCopy: Record<BrandId, ProjectCopy> = {
   airphabets: {
     techStack: "Kotlin, Wear OS, TensorFlow Lite, Gemini",
     description: paragraphs(
@@ -76,6 +105,9 @@ export const projectCopy = {
       { kind: "github", href: "https://github.com/wncelrcn/MindMap" },
     ],
   },
+};
+
+export const listingCopy: Record<ListingId, ListingCopy> = {
   "ai-scheduling-agent": {
     tagline: "Agentic Meeting Scheduler",
     blurb: "Ask for a meeting in plain words, and it finds a time that works for everyone.",
@@ -194,6 +226,4 @@ export const projectCopy = {
       { kind: "github", href: "https://github.com/wncelrcn/Breast-Cancer-Diagnosis" },
     ],
   },
-} satisfies Record<string, ProjectCopy>;
-
-export type ProjectCopyId = keyof typeof projectCopy;
+};

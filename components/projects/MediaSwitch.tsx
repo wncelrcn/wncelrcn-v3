@@ -18,7 +18,7 @@ export function MediaSwitch({ label, options, index, onSelect }: MediaSwitchProp
       <legend className="sr-only">{label}</legend>
       <span
         aria-hidden
-        className="absolute inset-y-0 left-0 bg-ink transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+        className="absolute inset-y-0 left-0 bg-ink transition-transform duration-400 ease-glide motion-reduce:transition-none"
         style={{ width: `${100 / options.length}%`, transform: `translateX(${index * 100}%)` }}
       />
       {options.map(({ name, icon: Icon }, position) => (

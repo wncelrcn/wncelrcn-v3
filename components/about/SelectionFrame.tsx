@@ -2,13 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { MultiplayerCursor, multiplayers } from "@/components/about/MultiplayerCursor";
-
-export const handles = [
-  "-top-[5px] -left-[5px]",
-  "-top-[5px] -right-[5px]",
-  "-bottom-[5px] -left-[5px]",
-  "-bottom-[5px] -right-[5px]",
-];
+import { SelectionHandles } from "@/components/about/SelectionHandles";
 
 export function SelectionFrame({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -37,12 +31,7 @@ export function SelectionFrame({ children }: { children: ReactNode }) {
         aria-hidden
         className="pointer-events-none absolute inset-0 border-[1.5px] border-spark font-sans text-xs leading-none font-medium text-accent-surface"
       >
-        {handles.map((position) => (
-          <span
-            key={position}
-            className={`absolute size-[9px] border-[1.5px] border-spark bg-accent-surface ${position}`}
-          />
-        ))}
+        <SelectionHandles className="border-spark" />
         {size && (
           <span className="absolute top-[calc(100%+8px)] hidden lg:block left-1/2 -translate-x-1/2 rounded-[4px] bg-spark px-[7px] py-1 tabular-nums">
             {size}

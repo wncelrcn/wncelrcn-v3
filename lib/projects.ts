@@ -1,40 +1,13 @@
 import { projectBrands, type BrandId, type ProjectBrand } from "@/lib/project-brands";
-import { projectCopy, type ProjectCopyId } from "@/lib/project-copy";
-import { listingMedia, type ProjectMedia } from "@/lib/project-media";
+import { highlightCopy, listingCopy, type ListingCopy, type ProjectCopy } from "@/lib/project-copy";
+import { listingMedia, type ListingId, type ProjectMedia } from "@/lib/project-media";
 
-export type ProjectPlacement = "highlight" | "listing";
+export type ProjectId = BrandId | ListingId;
 
-export type ProjectLinkKind = "github" | "live" | "figma" | "slides" | "pdf" | "colab";
-
-export interface ProjectLink {
-  kind: ProjectLinkKind;
-  href: string;
-  label?: string;
-}
-
-export interface Project {
-  id: string;
+export interface Project extends ProjectCopy {
+  id: ProjectId;
   title: string;
-  placement: ProjectPlacement;
-  tagline?: string;
-  blurb?: string;
-  techStack?: string;
-  description?: string;
-  links?: ProjectLink[];
-  media?: ProjectMedia;
-}
-
-export const PROJECT_LINK_LABELS: Record<ProjectLinkKind, string> = {
-  github: "Github",
-  live: "Live site",
-  figma: "Figma",
-  slides: "Slides",
-  pdf: "PDF",
-  colab: "Colab",
-};
-
-export function projectLinkLabel(link: ProjectLink): string {
-  return link.label ?? PROJECT_LINK_LABELS[link.kind];
+  media: ProjectMedia;
 }
 
 export interface BrandedProject extends Project {
@@ -42,20 +15,23 @@ export interface BrandedProject extends Project {
   brand: ProjectBrand;
 }
 
+export interface ListedProject extends Project, ListingCopy {
+  id: ListingId;
+}
+
 function highlight(id: BrandId, title: string): BrandedProject {
   const brand: ProjectBrand = projectBrands[id];
   return {
     id,
     title,
-    placement: "highlight",
     brand,
-    media: { kind: "demo", ground: brand.ground, pattern: id, clips: [{ device: brand.device, video: brand.demo, poster: brand.screens[0], watch: brand.watch }] },
-    ...projectCopy[id],
+    media: { kind: "demo", ground: brand.ground, clips: [{ device: brand.device, video: brand.demo, poster: brand.screens[0], watch: brand.watch }] },
+    ...highlightCopy[id],
   };
 }
 
-function listing(id: ProjectCopyId, title: string): Project {
-  return { id, title, placement: "listing", media: listingMedia[id], ...projectCopy[id] };
+function listing(id: ListingId, title: string): ListedProject {
+  return { id, title, media: listingMedia[id], ...listingCopy[id] };
 }
 
 export const projectHighlights: BrandedProject[] = [
@@ -67,9 +43,7 @@ export const projectHighlights: BrandedProject[] = [
   highlight("mindmap", "MindMap"),
 ];
 
-export const featuredProjects = projectHighlights;
-
-export const projectListings: Project[] = [
+export const projectListings: ListedProject[] = [
   listing("adsafecare", "AdSafeCare"),
   listing("ai-scheduling-agent", "AI Scheduling Agent"),
   listing("metrowatch", "MetroWatch"),
@@ -80,5 +54,3 @@ export const projectListings: Project[] = [
   listing("wizzy", "Wizzy"),
   listing("classmate", "ClassMate"),
 ];
-
-export const projects: Project[] = [...projectHighlights, ...projectListings];

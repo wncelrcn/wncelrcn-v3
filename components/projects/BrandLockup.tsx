@@ -4,25 +4,22 @@ import { cn } from "@/lib/utils";
 
 export function BrandLockup({
   brand,
-  mark,
   className,
 }: {
   brand: ProjectBrand;
-  mark?: "logo" | "mascot";
   className?: string;
 }) {
-  const { name } = brand;
-  const side = mark === "mascot" ? brand.mascot : mark === "logo" ? brand.logo : undefined;
+  const { logo, name } = brand;
 
   return (
     <span className={cn("flex items-center justify-center gap-[calc(var(--lockup)*0.32)]", className)}>
-      {side ? (
+      {logo ? (
         <Image
-          src={side.src}
+          src={logo.src}
           alt=""
-          width={side.width}
-          height={side.height}
-          className={cn("w-auto shrink-0", mark === "mascot" ? "h-[calc(var(--lockup)*1.9)]" : "h-[calc(var(--lockup)*0.95)]")}
+          width={logo.width}
+          height={logo.height}
+          className="h-[calc(var(--lockup)*0.95)] w-auto shrink-0"
         />
       ) : null}
       <Image
@@ -32,7 +29,7 @@ export function BrandLockup({
         height={name.height}
         className="h-auto shrink-0"
         style={{
-          width: `calc(var(--lockup) * ${((brand.nameHasLogo ? 1.4 : 1.05) * Math.sqrt(name.width / name.height)).toFixed(3)})`,
+          width: `calc(var(--lockup) * ${((logo ? 1.05 : 1.4) * Math.sqrt(name.width / name.height)).toFixed(3)})`,
         }}
       />
     </span>

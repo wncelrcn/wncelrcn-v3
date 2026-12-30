@@ -27,11 +27,7 @@ export function AwardsIndex() {
                     {award.place}
                   </p>
                 </div>
-                {award.blurb ? (
-                  <p className="text-lead text-pretty text-muted-ink">
-                    {award.blurb}
-                  </p>
-                ) : null}
+                <p className="text-lead text-pretty text-muted-ink">{award.blurb}</p>
               </div>
               <AwardPhotos event={award.event} photos={award.photos} />
             </article>

@@ -8,7 +8,7 @@ export interface Award {
   when: string;
   event: string;
   place: string;
-  blurb?: string;
+  blurb: string;
   photos: AwardPhoto[];
 }
 

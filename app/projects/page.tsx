@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import { ProjectsIndex } from "@/components/projects/ProjectsIndex";
-import { getSiteRoute } from "@/lib/site-routes";
-
-const route = getSiteRoute("projects")!;
 
 export const metadata: Metadata = {
-  title: `${route.title} — Wince Larcen Rivano`,
-  description: route.metaDescription,
+  title: "Projects",
+  description: "A closer look at what Wince Larcen Rivano has built.",
 };
 
 export default function ProjectsPage() {

@@ -5,11 +5,11 @@ import { ProjectHighlight } from "@/components/projects/ProjectHighlight";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { prefersReducedMotion } from "@/lib/animations/prefers-reduced-motion";
 import { observeOnce } from "@/lib/animations/when-visible";
-import { projectHighlights } from "@/lib/projects";
+import { projectHighlights, type BrandedProject } from "@/lib/projects";
 
 const stagger = 0.08;
 
-export function ProjectHighlights({ onOpen }: { onOpen: (id: string) => void }) {
+export function ProjectHighlights({ onOpen }: { onOpen: (project: BrandedProject) => void }) {
   const grid = useRef<HTMLUListElement>(null);
   const [seen, setSeen] = useState(false);
 
