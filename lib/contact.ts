@@ -6,18 +6,18 @@ export interface SocialLink {
 
 export const socials: SocialLink[] = [
   {
-    label: "Wince Larcen Rivano",
+    label: "LinkedIn",
     href: "https://www.linkedin.com/in/wincelarcen",
     icon: "/figma/social-linkedin.png",
   },
-  { label: "wncelrcn", href: "https://github.com/wncelrcn", icon: "/figma/social-github.png" },
+  { label: "GitHub", href: "https://github.com/wncelrcn", icon: "/figma/social-github.png" },
   {
-    label: "wince.lrcn",
+    label: "Instagram",
     href: "https://www.instagram.com/wince.lrcn",
     icon: "/figma/social-instagram.png",
   },
   {
-    label: "wncelrcn_dev",
+    label: "TikTok",
     href: "https://www.tiktok.com/@wncelrcn_dev",
     icon: "/figma/social-tiktok.png",
   },
