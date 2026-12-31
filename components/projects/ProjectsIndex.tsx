@@ -6,11 +6,10 @@ import { Section } from "@/components/layout/Section";
 import { ProjectHighlights } from "@/components/projects/ProjectHighlights";
 import { ProjectListing } from "@/components/projects/ProjectListing";
 import { ProjectModal } from "@/components/projects/ProjectModal";
-import { projectListings, projects } from "@/lib/projects";
+import { projectListings, type Project } from "@/lib/projects";
 
 export function ProjectsIndex() {
-  const [activeId, setActiveId] = useState<string | null>(null);
-  const active = projects.find((project) => project.id === activeId) ?? null;
+  const [active, setActive] = useState<Project | null>(null);
 
   return (
     <>
@@ -19,7 +18,7 @@ export function ProjectsIndex() {
           <h1 className="text-title font-medium">Projects</h1>
         </ScrollReveal>
 
-        <ProjectHighlights onOpen={setActiveId} />
+        <ProjectHighlights onOpen={setActive} />
       </Section>
 
       <Section>
@@ -27,14 +26,14 @@ export function ProjectsIndex() {
           {projectListings.map((project, index) => (
             <li key={project.id}>
               <ScrollReveal delay={index * 0.1} y={20}>
-                <ProjectListing project={project} onOpen={setActiveId} />
+                <ProjectListing project={project} onOpen={setActive} />
               </ScrollReveal>
             </li>
           ))}
         </ul>
       </Section>
 
-      <ProjectModal project={active} onClose={() => setActiveId(null)} />
+      <ProjectModal project={active} onClose={() => setActive(null)} />
     </>
   );
 }

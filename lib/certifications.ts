@@ -23,13 +23,6 @@ export interface Certification {
   issuer: Issuer;
   issued: string;
   href: string;
-  cta?: string;
-}
-
-export const VIEW_CERTIFICATION_LABEL = "View Certification";
-
-export function certificationCta(certification: Certification): string {
-  return certification.cta ?? VIEW_CERTIFICATION_LABEL;
 }
 
 export const certifications: Certification[] = [

@@ -9,9 +9,10 @@ import { MediaSwitch } from "@/components/projects/MediaSwitch";
 import { WatchDemo } from "@/components/projects/WatchDemo";
 import { prefersReducedMotion } from "@/lib/animations/prefers-reduced-motion";
 import type { DemoMedia } from "@/lib/project-media";
+import type { ProjectId } from "@/lib/projects";
 
-export function ProjectDemo({ title, media }: { title: string; media: DemoMedia }) {
-  const { clips, ground, pattern } = media;
+export function ProjectDemo({ id, title, media }: { id: ProjectId; title: string; media: DemoMedia }) {
+  const { clips, ground } = media;
   const [index, setIndex] = useState(0);
   const { device, name, poster, video: src, watch } = clips[index];
   const video = useRef<HTMLVideoElement>(null);
@@ -24,7 +25,7 @@ export function ProjectDemo({ title, media }: { title: string; media: DemoMedia 
 
   return (
     <div data-seen={playing} className="absolute inset-0 isolate flex flex-col overflow-hidden" style={{ backgroundColor: ground }}>
-      <BrandPattern id={pattern} shape="corner" />
+      <BrandPattern id={id} shape="corner" />
       <MediaStage index={index} count={clips.length} onSelect={setIndex} className="[--laptop:min(86cqw,130cqh)] [--phone:min(88cqh,150cqw)]">
         <Device kind={device}>
           <video

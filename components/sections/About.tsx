@@ -9,6 +9,8 @@ import { typewriterRoles } from "@/lib/about/content";
 import { EducationPanel, WorkExperiencePanel } from "@/components/about/groups";
 import { AboutMePanel } from "@/components/about/AboutMePanel";
 
+const roles = new Intl.ListFormat("en").format(typewriterRoles);
+
 type Tab = "about" | "work" | "education";
 
 function TabButton({
@@ -53,7 +55,7 @@ export function About() {
         </h2>
         <p
           className="font-serif text-subtitle italic"
-          aria-label="I'm an AI Engineer, a Builder, a Problem Solver, a Creative Thinker, and a Lifelong Learner"
+          aria-label={`I'm ${roles}`}
         >
           <span aria-hidden="true">
             I&rsquo;m <Typewriter words={typewriterRoles} />

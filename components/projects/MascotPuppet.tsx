@@ -2,10 +2,13 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { gsap, MotionPathPlugin, useGSAP } from "@/lib/animations/gsap";
+import { MotionPathPlugin } from "gsap/MotionPathPlugin";
+import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { prefersReducedMotion } from "@/lib/animations/prefers-reduced-motion";
 import type { MascotMove, Puppet } from "@/lib/project-brands";
 import { cn } from "@/lib/utils";
+
+gsap.registerPlugin(MotionPathPlugin);
 
 const gusts = ["M-150 250C-90 236-60 262-10 246", "M-190 330C-120 312-70 344 0 322", "M-120 410C-70 398-40 420 10 404"];
 

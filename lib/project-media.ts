@@ -1,4 +1,3 @@
-import type { PatternId } from "@/components/projects/BrandPattern";
 import type { DeviceKind, WatchArt } from "@/lib/project-brands";
 
 export interface DemoClip {
@@ -12,7 +11,6 @@ export interface DemoClip {
 export interface DemoMedia {
   kind: "demo";
   ground: string;
-  pattern: PatternId;
   clips: [DemoClip, ...DemoClip[]];
 }
 
@@ -28,17 +26,15 @@ export interface ProjectFigure {
 export interface FigureMedia {
   kind: "figures";
   ground: string;
-  pattern: PatternId;
   figures: [ProjectFigure, ...ProjectFigure[]];
 }
 
 export type ProjectMedia = DemoMedia | FigureMedia;
 
-export const listingMedia: Record<string, ProjectMedia> = {
+export const listingMedia = {
   "ai-scheduling-agent": {
     kind: "demo",
     ground: "#dde5f2",
-    pattern: "ai-scheduling-agent",
     clips: [
       {
         device: "macbook",
@@ -50,7 +46,6 @@ export const listingMedia: Record<string, ProjectMedia> = {
   neuroview: {
     kind: "demo",
     ground: "#1f2740",
-    pattern: "neuroview",
     clips: [
       {
         name: "Web app",
@@ -69,7 +64,6 @@ export const listingMedia: Record<string, ProjectMedia> = {
   adsafecare: {
     kind: "demo",
     ground: "#dfe7f7",
-    pattern: "adsafecare",
     clips: [
       {
         device: "macbook",
@@ -81,7 +75,6 @@ export const listingMedia: Record<string, ProjectMedia> = {
   metrowatch: {
     kind: "demo",
     ground: "#d6def3",
-    pattern: "metrowatch",
     clips: [
       {
         name: "Mobile app",
@@ -100,7 +93,6 @@ export const listingMedia: Record<string, ProjectMedia> = {
   presenza: {
     kind: "demo",
     ground: "#e0e4f3",
-    pattern: "presenza",
     clips: [
       {
         device: "macbook",
@@ -112,7 +104,6 @@ export const listingMedia: Record<string, ProjectMedia> = {
   ecotrack: {
     kind: "demo",
     ground: "#d8e7d4",
-    pattern: "ecotrack",
     clips: [
       {
         device: "android",
@@ -124,7 +115,6 @@ export const listingMedia: Record<string, ProjectMedia> = {
   wizzy: {
     kind: "demo",
     ground: "#003875",
-    pattern: "wizzy",
     clips: [
       {
         device: "macbook",
@@ -136,7 +126,6 @@ export const listingMedia: Record<string, ProjectMedia> = {
   classmate: {
     kind: "demo",
     ground: "#1d4634",
-    pattern: "classmate",
     clips: [
       {
         device: "android",
@@ -148,7 +137,6 @@ export const listingMedia: Record<string, ProjectMedia> = {
   "breast-cancer-diagnosis": {
     kind: "figures",
     ground: "#f2dde4",
-    pattern: "breast-cancer-diagnosis",
     figures: [
       {
         name: "Errors",
@@ -184,4 +172,6 @@ export const listingMedia: Record<string, ProjectMedia> = {
       },
     ],
   },
-};
+} satisfies Record<string, ProjectMedia>;
+
+export type ListingId = keyof typeof listingMedia;

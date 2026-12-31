@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 import { AwardsIndex } from "@/components/awards/AwardsIndex";
 import { Section } from "@/components/layout/Section";
-import { getSiteRoute } from "@/lib/site-routes";
-
-const route = getSiteRoute("awards")!;
 
 export const metadata: Metadata = {
-  title: `${route.title} — Wince Larcen Rivano`,
-  description: route.metaDescription,
+  title: "Awards",
+  description: "Awards and honors earned by Wince Larcen Rivano.",
 };
 
 export default function AwardsPage() {

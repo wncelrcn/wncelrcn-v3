@@ -91,7 +91,7 @@ export function Hero() {
           >
             {desktopLines.map((line) => (
               <span key={line[0]} className="block whitespace-nowrap">
-                <HeroTokens tokens={line} frames={doodleFrames.desktop} />
+                <HeroTokens tokens={line} frames={doodleFrames.desktop} />{" "}
               </span>
             ))}
           </h1>

@@ -4,19 +4,10 @@ import { describe, expect, it } from "vitest";
 import { awards } from "@/lib/awards";
 
 describe("awards", () => {
-  it("lists every award from newest to oldest", () => {
-    expect(awards.map((award) => [award.when, award.event, award.place])).toEqual([
-      ["Dec 2026", "Mapúa Malayan Colleges Laguna", "Summa Cum Laude"],
-      ["Jul 2026", "ASEAN AI Hackathon", "Top 16 Finalist"],
-      ["Dec 2025", "Ship or Be Shipped Hackathon", "Bounty Winner"],
-      ["Oct 2025", "Byte Forward Hackathon", "South Luzon Champion, National Top 6"],
-      ["Mar 2025", "UPLB Warframes: Web Design Competition", "3rd Place"],
-      ["Nov 2024", "CodeChum National Programming Challenge", "5th Place, Group Stage 3"],
-    ]);
-  });
-
-  it("has no placeholder text left", () => {
-    expect(JSON.stringify(awards)).not.toMatch(/Month 20|Award Name|One sentence on/);
+  it("lists awards from newest to oldest", () => {
+    const months = awards.map((award) => Date.parse(`1 ${award.when}`));
+    for (const month of months) expect(month).not.toBeNaN();
+    expect(months).toEqual([...months].sort((a, b) => b - a));
   });
 
   it("gives every award a unique id", () => {

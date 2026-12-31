@@ -14,16 +14,29 @@ const ARROW = cn(CONTROL, "border-l transition-colors duration-200 hover:bg-ink/
 
 export function AwardPhotos({ event, photos }: { event: string; photos: AwardPhoto[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
+  const targetRef = useRef<number | null>(null);
   const [index, setIndex] = useState(0);
   const count = photos.length;
 
   function goTo(next: number) {
     const track = trackRef.current;
     if (!track) return;
+    targetRef.current = next;
     track.scrollTo({
       left: next * track.clientWidth,
       behavior: prefersReducedMotion() ? "auto" : "smooth",
     });
+  }
+
+  function step(by: number) {
+    const next = (targetRef.current ?? index) + by;
+    goTo(Math.min(Math.max(next, 0), count - 1));
+  }
+
+  function followScroll(track: HTMLDivElement) {
+    const nearest = Math.round(track.scrollLeft / track.clientWidth);
+    if (nearest === targetRef.current) targetRef.current = null;
+    setIndex(nearest);
   }
 
   return (
@@ -35,7 +48,10 @@ export function AwardPhotos({ event, photos }: { event: string; photos: AwardPho
     >
       <div
         ref={trackRef}
-        onScroll={(e) => setIndex(Math.round(e.currentTarget.scrollLeft / e.currentTarget.clientWidth))}
+        onScroll={(e) => followScroll(e.currentTarget)}
+        onScrollEnd={() => {
+          targetRef.current = null;
+        }}
         className="flex aspect-7/5 w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {photos.map((photo, i) => (
@@ -69,16 +85,16 @@ export function AwardPhotos({ event, photos }: { event: string; photos: AwardPho
                 sizes="70px"
                 className="object-cover opacity-45 transition-opacity duration-200 group-hover:opacity-80 group-aria-current:opacity-100"
               />
-              <span className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-ink transition-transform duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] group-aria-current:scale-x-100 motion-reduce:transition-none" />
+              <span className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-ink transition-transform duration-400 ease-glide group-aria-current:scale-x-100 motion-reduce:transition-none" />
             </button>
           ))}
           <p aria-live="polite" className="flex flex-1 items-center justify-center text-sm font-medium text-muted-ink tabular-nums">
             {index + 1} / {count}
           </p>
-          <button type="button" onClick={() => goTo(index - 1)} disabled={index === 0} aria-label="Previous photo" className={ARROW}>
+          <button type="button" onClick={() => step(-1)} disabled={index === 0} aria-label="Previous photo" className={ARROW}>
             <ChevronLeft className="size-5" />
           </button>
-          <button type="button" onClick={() => goTo(index + 1)} disabled={index === count - 1} aria-label="Next photo" className={ARROW}>
+          <button type="button" onClick={() => step(1)} disabled={index === count - 1} aria-label="Next photo" className={ARROW}>
             <ChevronRight className="size-5" />
           </button>
         </div>

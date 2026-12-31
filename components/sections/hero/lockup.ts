@@ -23,12 +23,8 @@ export const desktopLines = [
 export const HERO_START = 0.2;
 export const HERO_STAGGER = 0.13;
 
-export function heroItemAt(n: number) {
-  return HERO_START + n * HERO_STAGGER;
-}
-
 export function doodleDelay(token: "heart" | "gears") {
-  const at = heroItemAt(heroTokens.indexOf(token));
+  const at = HERO_START + heroTokens.indexOf(token) * HERO_STAGGER;
   return token === "gears" ? at + 0.35 : at;
 }
 

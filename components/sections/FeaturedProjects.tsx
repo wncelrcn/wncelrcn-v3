@@ -2,11 +2,8 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { Section } from "@/components/layout/Section";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
-import { ProjectCard } from "@/components/projects/ProjectCard";
-import { featuredProjects } from "@/lib/projects";
-import { getSiteRoute } from "@/lib/site-routes";
-
-const projectsHref = `/${getSiteRoute("projects")!.slug}`;
+import { ProjectCover } from "@/components/projects/ProjectCover";
+import { projectHighlights } from "@/lib/projects";
 
 const placements = [
   {
@@ -42,7 +39,7 @@ export function FeaturedProjects() {
         <div className="flex flex-col md:flex-row md:items-center md:justify-between">
           <h2 className="text-title font-medium">Featured Projects</h2>
           <Link
-            href={projectsHref}
+            href="/projects"
             className="inline-flex w-fit items-center gap-1 text-lead text-muted-ink underline decoration-solid underline-offset-4 transition-[color,scale] hover:text-ink active:scale-[0.96]"
           >
             See all Projects
@@ -52,9 +49,10 @@ export function FeaturedProjects() {
       </ScrollReveal>
 
       <div className="mt-cell flex flex-col gap-y-cell [--sheet-width:calc(var(--cols)*var(--cell))] md:grid md:auto-rows-(--cell) md:grid-cols-17 md:gap-y-0">
-        {featuredProjects.map((project, index) => (
+        {projectHighlights.map((project, index) => (
           <ScrollReveal key={project.id} className={placements[index].frame} y={20}>
-            <ProjectCard project={project} className={placements[index].cover} />
+            <ProjectCover project={project} className={placements[index].cover} />
+            <h3 className="flex h-cell items-center text-subtitle font-medium">{project.title}</h3>
           </ScrollReveal>
         ))}
       </div>

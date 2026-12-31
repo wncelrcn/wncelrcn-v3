@@ -2,7 +2,7 @@
 
 import { useRef, useState, type PointerEvent } from "react";
 import { Container } from "@/components/layout/Container";
-import { handles } from "@/components/about/SelectionFrame";
+import { SelectionHandles } from "@/components/about/SelectionHandles";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { observeOnce } from "@/lib/animations/when-visible";
 import { prefersReducedMotion } from "@/lib/animations/prefers-reduced-motion";
@@ -131,12 +131,7 @@ export function Signature() {
                 translate: `${selection.x}px ${selection.y}px`,
               }}
             >
-              {handles.map((position) => (
-                <span
-                  key={position}
-                  className={cn("absolute size-[9px] border-[1.5px] border-ink dark:border-spark bg-accent-surface", position)}
-                />
-              ))}
+              <SelectionHandles className="border-ink dark:border-spark" />
             </span>
           )}
         </div>

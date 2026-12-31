@@ -6,7 +6,6 @@
   --font-sans: var(--font-instrument-sans), -apple-system, BlinkMacSystemFont,
     "Segoe UI", Roboto, sans-serif;
   --font-serif: var(--font-instrument-serif), "Times New Roman", Times, serif;
-  --font-heading: var(--font-sans);
   --color-page: var(--page);
   --color-ink: var(--ink);
   --color-accent-surface: var(--accent-surface);
@@ -33,6 +32,8 @@
 
   --spacing-cell: var(--cell);
   --spacing-tick: var(--tick);
+
+  --ease-glide: cubic-bezier(0.16, 1, 0.3, 1);
 
   --animate-wave: wave 2.5s ease-in-out infinite;
   --animate-blink: blink 1s step-end infinite;
@@ -370,6 +371,10 @@
   html {
     @apply font-sans;
     background-color: var(--page);
+    scrollbar-gutter: stable;
+  }
+  html:has(.project-modal[open]) {
+    overflow: hidden;
   }
   :focus-visible {
     outline: 2px solid var(--ink);

@@ -3,21 +3,13 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
-const distNamePattern = /^\.next[A-Za-z0-9._-]*$/;
-
 export function shouldResetDevCache(recorded, cacheExists, root) {
   if (!cacheExists) return false;
   return recorded !== root;
 }
 
-export async function ensureDevCache(root, distName = ".next") {
-  if (!distNamePattern.test(distName)) {
-    throw new Error(
-      `dist directory must be a single .next* name, not '${distName}'`,
-    );
-  }
-
-  const devDir = path.join(root, distName, "dev");
+export async function ensureDevCache(root) {
+  const devDir = path.join(root, ".next", "dev");
   const markerPath = path.join(devDir, "project-root");
   const cacheDir = path.join(devDir, "cache", "turbopack");
   const cacheExists = existsSync(cacheDir);
@@ -31,7 +23,7 @@ export async function ensureDevCache(root, distName = ".next") {
     await rm(devDir, { recursive: true, force: true });
     const previous = recorded ?? "an unknown directory";
     console.log(
-      `Removed ${distName}/dev. Its Turbopack cache was written for ${previous}.`,
+      `Removed .next/dev. Its Turbopack cache was written for ${previous}.`,
     );
   }
 
@@ -40,6 +32,5 @@ export async function ensureDevCache(root, distName = ".next") {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const distName = process.env.VERIFY_DIST_DIR ?? ".next";
-  await ensureDevCache(process.cwd(), distName);
+  await ensureDevCache(process.cwd());
 }

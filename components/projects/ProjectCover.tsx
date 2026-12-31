@@ -12,7 +12,7 @@ import type { Gather, MascotMove } from "@/lib/project-brands";
 import type { BrandedProject } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
-const glide = "transition-[translate,scale,rotate,opacity] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none";
+const glide = "transition-[translate,scale,rotate,opacity] duration-700 ease-glide motion-reduce:transition-none";
 
 const stage: Record<MascotMove, string> = {
   fly: "bottom-[8cqh] left-[2cqw] w-[44cqw] wide:bottom-[11cqh] wide:left-[7cqw] wide:w-[min(40cqw,56cqh)]",
@@ -118,7 +118,6 @@ export function ProjectCover({ project, className }: { project: BrandedProject; 
         })}
         <BrandLockup
           brand={brand}
-          mark={brand.nameHasLogo ? undefined : "logo"}
           className={cn(
             "absolute inset-x-0 top-0 h-[30cqh]",
             glide,

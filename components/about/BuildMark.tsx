@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
-import { loopWhenVisible } from "@/components/sections/hero/loop";
+import { loopWhenDisplayed } from "@/lib/animations/loop-when-displayed";
 
 const GRIP = "168 88";
 const FEET = "90 144";
@@ -16,7 +16,7 @@ export function BuildMark() {
       const svg = ref.current;
       if (!svg) return;
 
-      return loopWhenVisible(svg, () => {
+      return loopWhenDisplayed(svg, () => {
         const strike = gsap.timeline({ repeat: -1, repeatDelay: 0.2 });
         strike
           .to("[data-hammer]", {
@@ -92,7 +92,7 @@ export function BuildMark() {
         <rect x="51" y="67" width="11" height="22" />
         <rect x="118" y="67" width="11" height="22" />
       </g>
-      <g data-anvil fill="currentColor">
+      <g fill="currentColor">
         <rect x="207" y="122" width="33" height="22" />
         <rect x="195" y="144" width="57" height="12" />
         <rect x="212" y="116" width="22" height="8" />

@@ -23,10 +23,8 @@ export interface WatchArt {
 
 export interface ProjectBrand {
   ground: string;
-  logo: Art;
+  logo?: Art;
   name: Art;
-  nameHasLogo?: boolean;
-  mascot?: Art;
   puppet?: Puppet;
   device: DeviceKind;
   gather: Gather;
@@ -55,10 +53,7 @@ const wrist = (app: string): WatchArt => ({
 export const projectBrands = {
   airphabets: {
     ground: "#0446a6",
-    logo: art("airphabets/logo.webp", 192, 192),
     name: art("airphabets/name.webp", 900, 230),
-    nameHasLogo: true,
-    mascot: art("airphabets/mascot.webp", 640, 629),
     puppet: { move: "fly", body: art("airphabets/skye-fly.webp", 560, 550), parts: [] },
     device: "android",
     gather: "swoop",
@@ -68,10 +63,7 @@ export const projectBrands = {
   },
   kusho: {
     ground: "#e4f2fd",
-    logo: art("kusho/logo.webp", 161, 128),
     name: art("kusho/name.webp", 529, 153),
-    nameHasLogo: true,
-    mascot: art("kusho/mascot.webp", 303, 273),
     puppet: {
       move: "ride",
       body: art("kusho/cloud-ride.webp", 640, 595),
@@ -105,7 +97,6 @@ export const projectBrands = {
     ground: "#d3eefb",
     logo: art("sanka/logo.webp", 168, 214),
     name: art("sanka/name.svg", 318, 72),
-    mascot: art("sanka/mascot.webp", 448, 461),
     puppet: {
       move: "guide",
       body: art("sanka/guide-body.webp", 500, 520),

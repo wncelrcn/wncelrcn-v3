@@ -2,7 +2,7 @@
 
 import { gsap } from "@/lib/animations/gsap";
 
-export function loopWhenVisible(el: Element, build: () => void) {
+export function loopWhenDisplayed(el: Element, build: () => void) {
   const mm = gsap.matchMedia();
   mm.add(
     {

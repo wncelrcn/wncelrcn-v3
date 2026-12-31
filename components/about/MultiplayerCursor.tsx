@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { MousePointer2 } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
-import { loopWhenVisible } from "@/components/sections/hero/loop";
+import { loopWhenDisplayed } from "@/lib/animations/loop-when-displayed";
 import { cn } from "@/lib/utils";
 
 const CYCLE = 12;
@@ -82,20 +82,20 @@ export function MultiplayerCursor({ name, color, label, owner, visit, start, sto
       const el = ref.current;
       if (!el) return;
 
-      return loopWhenVisible(el, () => {
-        const hover = gsap.timeline({ repeat: -1 });
-        hover.set(el, { left: `${start.x}%`, top: `${start.y}%` }, 0);
+      return loopWhenDisplayed(el, () => {
+        const tour = gsap.timeline({ repeat: -1 });
+        tour.set(el, { left: `${start.x}%`, top: `${start.y}%` }, 0);
         for (const { at, x, y } of stops) {
-          hover
+          tour
             .to(el, { left: `${x}%`, duration: 0.9, ease: "power3.inOut" }, at)
             .to(el, { top: `${y}%`, duration: 0.9, ease: "sine.inOut" }, at);
         }
         if (visit) {
-          hover
+          tour
             .to(el, { opacity: 1, duration: 0.25, ease: "power2.out" }, visit.from)
             .to(el, { opacity: 0, duration: 0.25, ease: "power2.in" }, visit.to);
         }
-        hover.set({}, {}, CYCLE);
+        tour.set({}, {}, CYCLE);
       });
     },
     { scope: ref },
@@ -104,7 +104,6 @@ export function MultiplayerCursor({ name, color, label, owner, visit, start, sto
   return (
     <span
       ref={ref}
-      data-cursor={name}
       className="absolute origin-top-left max-[1400px]:scale-80"
       style={{ left: `${start.x}%`, top: `${start.y}%`, opacity: visit ? 0 : 1, color: label }}
     >
