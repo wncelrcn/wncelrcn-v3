@@ -55,7 +55,7 @@ export function Footer() {
       <Signature />
 
       <Container className="flex h-[round(up,44px,var(--cell))] items-center justify-between gap-tick text-lead text-muted-ink">
-        <p>© 2026 Wince Larcen Rivano</p>
+        <p>© 2027 Wince Larcen Rivano</p>
         <BackToTop />
       </Container>
       <Ruler side="bottom" />
