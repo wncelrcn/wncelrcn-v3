@@ -29,7 +29,7 @@ export function AwardsIndex() {
                 </div>
                 <p className="text-lead text-pretty text-muted-ink">{award.blurb}</p>
               </div>
-              <AwardPhotos event={award.event} photos={award.photos} />
+              <AwardPhotos event={award.event} photos={award.photos} leading={index === 0} />
             </article>
           </ScrollReveal>
         ))}

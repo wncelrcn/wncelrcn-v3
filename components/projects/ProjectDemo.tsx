@@ -20,8 +20,15 @@ export function ProjectDemo({ id, title, media }: { id: ProjectId; title: string
   const [still] = useState(() => prefersReducedMotion());
 
   useEffect(() => {
-    if (!still) video.current?.play().catch(() => setPlaying(false));
-  }, [still, index]);
+    const el = video.current;
+    if (!el) return;
+    if (!el.hasAttribute("src")) el.src = src;
+    if (!still) el.play().catch(() => setPlaying(false));
+    return () => {
+      el.removeAttribute("src");
+      el.load();
+    };
+  }, [still, src]);
 
   return (
     <div data-seen={playing} className="absolute inset-0 isolate flex flex-col overflow-hidden" style={{ backgroundColor: ground }}>

@@ -37,6 +37,7 @@
 
   --animate-wave: wave 2.5s ease-in-out infinite;
   --animate-blink: blink 1s step-end infinite;
+  --animate-rise: rise 900ms cubic-bezier(0.165, 0.84, 0.44, 1) backwards;
   --animate-menu-in: menu-in 200ms ease-out;
   --animate-stream: stream 3.6s linear infinite;
   --animate-ripple: ripple 16.8s linear infinite;
@@ -213,6 +214,13 @@
   }
 }
 
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(40%);
+  }
+}
+
 @keyframes menu-in {
   from {
     opacity: 0;
@@ -234,7 +242,8 @@
   & * {
     animation-play-state: paused;
   }
-  [data-seen="true"] & * {
+  [data-seen="true"] & *,
+  &[data-seen="true"] * {
     @media (prefers-reduced-motion: no-preference) {
       animation-play-state: running;
     }

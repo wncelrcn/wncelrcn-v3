@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { MousePointer2 } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
-import { loopWhenDisplayed } from "@/lib/animations/loop-when-displayed";
+import { loopWhenVisible } from "@/lib/animations/loop-when-visible";
 import { cn } from "@/lib/utils";
 
 const CYCLE = 12;
@@ -80,9 +80,9 @@ export function MultiplayerCursor({ name, color, label, owner, visit, start, sto
   useGSAP(
     () => {
       const el = ref.current;
-      if (!el) return;
+      if (!el?.parentElement) return;
 
-      return loopWhenDisplayed(el, () => {
+      return loopWhenVisible(el, () => {
         const tour = gsap.timeline({ repeat: -1 });
         tour.set(el, { left: `${start.x}%`, top: `${start.y}%` }, 0);
         for (const { at, x, y } of stops) {
@@ -96,7 +96,8 @@ export function MultiplayerCursor({ name, color, label, owner, visit, start, sto
             .to(el, { opacity: 0, duration: 0.25, ease: "power2.in" }, visit.to);
         }
         tour.set({}, {}, CYCLE);
-      });
+        return [tour];
+      }, el.parentElement);
     },
     { scope: ref },
   );

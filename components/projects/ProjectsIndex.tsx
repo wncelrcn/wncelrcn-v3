@@ -18,7 +18,7 @@ export function ProjectsIndex() {
           <h1 className="text-title font-medium">Projects</h1>
         </ScrollReveal>
 
-        <ProjectHighlights onOpen={setActive} />
+        <ProjectHighlights covered={active !== null} onOpen={setActive} />
       </Section>
 
       <Section>

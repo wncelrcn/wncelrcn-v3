@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
-import { loopWhenDisplayed } from "@/lib/animations/loop-when-displayed";
+import { loopWhenVisible } from "@/lib/animations/loop-when-visible";
 
 export function HeartPencil({ delay }: { delay: number }) {
   const ref = useRef<SVGSVGElement>(null);
@@ -12,10 +12,10 @@ export function HeartPencil({ delay }: { delay: number }) {
       const svg = ref.current;
       if (!svg) return;
 
-      return loopWhenDisplayed(svg, () => {
+      return loopWhenVisible(svg, () => {
         const strokes = gsap.utils.toArray<SVGPathElement>("[data-stroke]", svg);
         const pencil = svg.querySelector("[data-pencil]");
-        if (strokes.length !== 2 || !pencil) return;
+        if (strokes.length !== 2 || !pencil) return [];
 
         const lengths = strokes.map((p) => p.getTotalLength() + 1);
         const rest = strokes[1].getPointAtLength(lengths[1] - 1);
@@ -23,6 +23,9 @@ export function HeartPencil({ delay }: { delay: number }) {
           const pt = path.getPointAtLength(at);
           return { x: pt.x - rest.x, y: pt.y - rest.y };
         };
+
+        const moveX = gsap.quickSetter(pencil, "x", "px");
+        const moveY = gsap.quickSetter(pencil, "y", "px");
 
         gsap.set(strokes, {
           strokeDasharray: (i) => lengths[i],
@@ -37,11 +40,14 @@ export function HeartPencil({ delay }: { delay: number }) {
             duration: i === 0 ? 1.1 : 1.3,
             ease: "sine.inOut",
             onUpdate(this: gsap.core.Tween) {
-              gsap.set(pencil, tipAt(path, lengths[i] * this.ratio));
+              const tip = tipAt(path, lengths[i] * this.ratio);
+              moveX(tip.x);
+              moveY(tip.y);
             },
           });
         });
         tl.to(strokes, { opacity: 0, duration: 0.45, ease: "power1.in" }, "+=2.2");
+        return [tl];
       });
     },
     { scope: ref },

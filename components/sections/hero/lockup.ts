@@ -20,11 +20,15 @@ export const desktopLines = [
   heroTokens.slice(9),
 ] as const;
 
-export const HERO_START = 0.2;
-export const HERO_STAGGER = 0.13;
+const start = 0.2;
+const stagger = 0.13;
+
+export function entranceDelay(token: HeroToken) {
+  return start + heroTokens.indexOf(token) * stagger;
+}
 
 export function doodleDelay(token: "heart" | "gears") {
-  const at = HERO_START + heroTokens.indexOf(token) * HERO_STAGGER;
+  const at = entranceDelay(token);
   return token === "gears" ? at + 0.35 : at;
 }
 

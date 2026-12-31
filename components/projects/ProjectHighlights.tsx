@@ -1,24 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { ProjectHighlight } from "@/components/projects/ProjectHighlight";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { prefersReducedMotion } from "@/lib/animations/prefers-reduced-motion";
+import { useOnScreen } from "@/lib/animations/use-on-screen";
 import { observeOnce } from "@/lib/animations/when-visible";
 import { projectHighlights, type BrandedProject } from "@/lib/projects";
 
 const stagger = 0.08;
 
-export function ProjectHighlights({ onOpen }: { onOpen: (project: BrandedProject) => void }) {
+export function ProjectHighlights({ covered, onOpen }: { covered: boolean; onOpen: (project: BrandedProject) => void }) {
   const grid = useRef<HTMLUListElement>(null);
-  const [seen, setSeen] = useState(false);
-
-  useEffect(() => {
-    if (!grid.current) return;
-    const observer = new IntersectionObserver(([entry]) => setSeen(entry.isIntersecting));
-    observer.observe(grid.current);
-    return () => observer.disconnect();
-  }, []);
+  const onScreen = useOnScreen(grid);
 
   useGSAP(
     () => {
@@ -66,7 +60,7 @@ export function ProjectHighlights({ onOpen }: { onOpen: (project: BrandedProject
   );
 
   return (
-    <ul ref={grid} data-seen={seen} className="mt-cell grid grid-cols-1 min-[480px]:grid-cols-3 md:grid-cols-[repeat(17,var(--cell))]">
+    <ul ref={grid} data-seen={onScreen && !covered} className="mt-cell grid grid-cols-1 min-[480px]:grid-cols-3 md:grid-cols-[repeat(17,var(--cell))]">
       {projectHighlights.map((project) => (
         <li key={project.id} className="awaits-entrance md:col-span-5 md:first:col-span-7 md:last:col-span-7">
           <ProjectHighlight project={project} onOpen={onOpen} />

@@ -64,7 +64,7 @@ export function ProjectModal({
           0.08,
         );
     },
-    { dependencies: [project], scope: dialogRef },
+    { dependencies: [project], scope: dialogRef, revertOnUpdate: true },
   );
 
   function requestClose() {
@@ -94,6 +94,7 @@ export function ProjectModal({
       ref={dialogRef}
       onClose={() => {
         exitingRef.current = false;
+        timelineRef.current = null;
         onClose();
       }}
       onCancel={(event) => {

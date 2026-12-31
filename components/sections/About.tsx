@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Section } from "@/components/layout/Section";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
+import { useOnScreen } from "@/lib/animations/use-on-screen";
 import { cn } from "@/lib/utils";
 import { Typewriter } from "@/components/animations/Typewriter";
 import { typewriterRoles } from "@/lib/about/content";
@@ -37,30 +38,41 @@ function TabButton({
   );
 }
 
+function Greeting() {
+  const ref = useRef<HTMLDivElement>(null);
+  const onScreen = useOnScreen(ref);
+
+  return (
+    <div ref={ref} data-seen={onScreen} className="ambient">
+      <h2 className="text-title font-medium">
+        Hi, I&rsquo;m Wince Larcen M. Rivano!{" "}
+        <span
+          role="img"
+          aria-label="waving hand"
+          className="animate-wave inline-block origin-[70%_80%] motion-reduce:animate-none"
+        >
+          👋
+        </span>
+      </h2>
+      <p
+        className="font-serif text-subtitle italic"
+        aria-label={`I'm ${roles}`}
+      >
+        <span aria-hidden="true">
+          I&rsquo;m <Typewriter words={typewriterRoles} playing={onScreen} />
+        </span>
+      </p>
+    </div>
+  );
+}
+
 export function About() {
   const [tab, setTab] = useState<Tab>("about");
 
   return (
     <Section id="about">
       <ScrollReveal className="md:ml-[calc(var(--cell)*2)] md:min-h-[calc(var(--cell)*2)]" y={20}>
-        <h2 className="text-title font-medium">
-          Hi, I&rsquo;m Wince Larcen M. Rivano!{" "}
-          <span
-            role="img"
-            aria-label="waving hand"
-            className="animate-wave inline-block origin-[70%_80%] motion-reduce:animate-none"
-          >
-            👋
-          </span>
-        </h2>
-        <p
-          className="font-serif text-subtitle italic"
-          aria-label={`I'm ${roles}`}
-        >
-          <span aria-hidden="true">
-            I&rsquo;m <Typewriter words={typewriterRoles} />
-          </span>
-        </p>
+        <Greeting />
       </ScrollReveal>
 
       <ScrollReveal className="mt-cell md:mx-[calc(var(--cell)*2)]" delay={0.2} y={20}>

@@ -2,12 +2,14 @@ import type { ReactNode } from "react";
 
 export function Doodle({
   children,
+  delay,
   width,
   height,
   rotate,
   offsetY = 0,
 }: {
   children: ReactNode;
+  delay: number;
   width: number;
   height: number;
   rotate: number;
@@ -15,9 +17,8 @@ export function Doodle({
 }) {
   return (
     <span
-      data-hero-word
-      className="relative inline-block align-middle"
-      style={{ width: `${width}em`, height: "1em" }}
+      className="relative inline-block align-middle motion-safe:animate-rise"
+      style={{ width: `${width}em`, height: "1em", animationDelay: `${delay}s` }}
       aria-hidden="true"
     >
       {" "}
