@@ -3,10 +3,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Keyboard, Menu, X } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { ThemeToggle } from "@/components/theme/ThemeToggle";
-import { navLinks } from "@/lib/site-routes";
+import { navLinks, typingPath } from "@/lib/site-routes";
 
 export function Nav() {
   const [open, setOpen] = useState(false);
@@ -38,6 +38,16 @@ export function Nav() {
                 </li>
               ))}
             </ul>
+
+            <Link
+              href={typingPath}
+              aria-label="Typing game"
+              title="Typing game"
+              aria-current={pathname === typingPath ? "page" : undefined}
+              className="hidden h-full w-cell shrink-0 items-center justify-center shadow-[inset_1px_0_0_var(--guide)] hover:bg-ink hover:text-page aria-[current=page]:bg-ink aria-[current=page]:text-page desk:flex"
+            >
+              <Keyboard aria-hidden="true" className="size-6" strokeWidth={1.5} />
+            </Link>
 
             <ThemeToggle />
 

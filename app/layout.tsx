@@ -7,6 +7,7 @@ import { themeScript } from "@/lib/theme";
 import { MatGuides, Ruler } from "@/components/layout/MatGuides";
 import { Nav } from "@/components/sections/Nav";
 import { Footer } from "@/components/sections/Footer";
+import { HideOnTyping } from "@/components/typing/HideOnTyping";
 
 const instrumentSans = Instrument_Sans({
   variable: "--font-instrument-sans",
@@ -54,7 +55,9 @@ export default function RootLayout({
             <Nav />
             <main>{children}</main>
           </div>
-          <Footer />
+          <HideOnTyping>
+            <Footer />
+          </HideOnTyping>
         </div>
         <Analytics />
       </body>
