@@ -92,7 +92,8 @@ export function ProjectModal({
   return (
     <dialog
       ref={dialogRef}
-      onClose={() => {
+      onClose={(event) => {
+        if (event.currentTarget.open) return;
         timelineRef.current = null;
         onClose();
       }}
