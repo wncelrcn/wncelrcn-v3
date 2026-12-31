@@ -13,7 +13,7 @@ export function AwardsIndex() {
 
       <div className="mt-cell shadow-[0_1px_0_var(--guide)]">
         {awards.map((award, index) => (
-          <ScrollReveal key={award.id} delay={index * 0.08} y={20}>
+          <ScrollReveal key={award.event} delay={index * 0.08} y={20}>
             <article className="flex flex-col gap-y-tick py-cell shadow-[inset_0_1px_0_var(--guide)] lg:flex-row lg:gap-x-cell">
               <p className="shrink-0 font-serif text-entry italic text-muted-ink lg:w-[calc(var(--cell)*2)] lg:leading-[calc(var(--tick)*3)] lg:whitespace-nowrap">
                 {award.when}

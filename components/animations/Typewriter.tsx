@@ -17,7 +17,7 @@ function subscribeReducedMotion(callback: () => void) {
 export function Typewriter({ words, playing }: { words: string[]; playing: boolean }) {
   const reduced = useSyncExternalStore(
     subscribeReducedMotion,
-    () => prefersReducedMotion(),
+    prefersReducedMotion,
     () => false,
   );
   const [wordIndex, setWordIndex] = useState(0);

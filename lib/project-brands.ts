@@ -1,6 +1,6 @@
 export type DeviceKind = "iphone" | "android" | "macbook";
 
-export interface Art {
+interface Art {
   src: string;
   width: number;
   height: number;

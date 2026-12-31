@@ -84,7 +84,6 @@ export function MultiplayerCursor({ name, color, label, owner, visit, start, sto
 
       return loopWhenVisible(el, () => {
         const tour = gsap.timeline({ repeat: -1 });
-        tour.set(el, { left: `${start.x}%`, top: `${start.y}%` }, 0);
         for (const { at, x, y } of stops) {
           tour
             .to(el, { left: `${x}%`, duration: 0.9, ease: "power3.inOut" }, at)

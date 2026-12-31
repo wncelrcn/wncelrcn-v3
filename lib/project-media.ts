@@ -1,6 +1,6 @@
 import type { DeviceKind, WatchArt } from "@/lib/project-brands";
 
-export interface DemoClip {
+interface DemoClip {
   name?: string;
   device: DeviceKind;
   video: string;
@@ -14,7 +14,7 @@ export interface DemoMedia {
   clips: [DemoClip, ...DemoClip[]];
 }
 
-export interface ProjectFigure {
+interface ProjectFigure {
   name: string;
   src: string;
   width: number;

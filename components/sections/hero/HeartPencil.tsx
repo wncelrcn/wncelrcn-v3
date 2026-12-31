@@ -15,7 +15,6 @@ export function HeartPencil({ delay }: { delay: number }) {
       return loopWhenVisible(svg, () => {
         const strokes = gsap.utils.toArray<SVGPathElement>("[data-stroke]", svg);
         const pencil = svg.querySelector("[data-pencil]");
-        if (strokes.length !== 2 || !pencil) return [];
 
         const lengths = strokes.map((p) => p.getTotalLength() + 1);
         const rest = strokes[1].getPointAtLength(lengths[1] - 1);

@@ -98,7 +98,7 @@ export function WorkExperiencePanel() {
   return (
     <div className="shadow-[0_1px_0_var(--guide)]">
       {groups.map((companies, index) => (
-        <Reveal key={index} delay={index * 0.1} y={16}>
+        <Reveal key={index} delay={index * 0.1}>
           <RowGroup>
             {companies.map((company) => (
               <CompanyRow key={company.id} company={company} />
@@ -112,7 +112,7 @@ export function WorkExperiencePanel() {
 
 export function EducationPanel() {
   return (
-    <Reveal className="shadow-[0_1px_0_var(--guide)]" y={16}>
+    <Reveal className="shadow-[0_1px_0_var(--guide)]">
       <RowGroup>
         {education.map((institution) => (
           <InstitutionRow key={institution.id} institution={institution} />

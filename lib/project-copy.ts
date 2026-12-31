@@ -3,7 +3,7 @@ import type { ListingId } from "@/lib/project-media";
 
 export type ProjectLinkKind = "github" | "live" | "slides" | "pdf";
 
-export interface ProjectLink {
+interface ProjectLink {
   kind: ProjectLinkKind;
   href: string;
   label?: string;

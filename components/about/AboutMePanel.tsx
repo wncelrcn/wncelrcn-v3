@@ -97,18 +97,11 @@ export function AboutMePanel() {
   useGSAP(
     () => {
       const el = ref.current;
-      if (!el) return;
+      if (!el || prefersReducedMotion()) return;
 
       const lines = el.querySelectorAll("[data-about-line]");
       const logos = el.querySelectorAll("[data-about-logo]");
       const underlines = el.querySelectorAll("[data-about-underline]");
-
-      if (prefersReducedMotion()) {
-        gsap.set(lines, { opacity: 1, y: 0 });
-        gsap.set(logos, { opacity: 1, scale: 1, rotation: 0 });
-        gsap.set(underlines, { scaleX: 1 });
-        return;
-      }
 
       gsap.set(lines, { opacity: 0, y: 16 });
       gsap.set(logos, { opacity: 0, scale: 0.6, rotation: -12 });

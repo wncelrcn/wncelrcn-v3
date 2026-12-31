@@ -17,7 +17,7 @@ export function ProjectDemo({ id, title, media }: { id: ProjectId; title: string
   const { device, name, poster, video: src, watch } = clips[index];
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
-  const [still] = useState(() => prefersReducedMotion());
+  const [still] = useState(prefersReducedMotion);
 
   useEffect(() => {
     const el = video.current;
