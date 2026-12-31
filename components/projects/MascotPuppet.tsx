@@ -14,6 +14,15 @@ const gusts = ["M-150 250C-90 236-60 262-10 246", "M-190 330C-120 312-70 344 0 3
 
 const flight = "M-1000 1900C-200 1960 900 1500 1340 900C1620 510 1500 -110 1000 -225C660 -300 180 -270 -212 -234";
 const flightTime = 2.1;
+const sky = { x: -1600, y: -1000, width: 3800, height: 3600 };
+const screen = { width: 1140, height: 2460 };
+const share = (part: number, whole: number) => `${(part / whole) * 100}%`;
+const skyBox = {
+  left: share(sky.x, screen.width),
+  top: share(sky.y, screen.height),
+  width: share(sky.width, screen.width),
+  height: share(sky.height, screen.height),
+};
 const puffShape = "M-58 34a36 36 0 0 1 0-72 50 50 0 0 1 94-10 41 41 0 0 1 26 82z";
 const flightCurve = MotionPathPlugin.cacheRawPathMeasurements(MotionPathPlugin.getRawPath(flight));
 const puffs = [0.08, 0.16, 0.5, 0.57, 0.64, 0.71, 0.78, 0.85, 0.91].map((along, index) => {
@@ -98,7 +107,7 @@ export function MascotPuppet({ puppet, active, className }: { puppet: Puppet; ac
   if (move === "ride") {
     return (
       <span ref={root} className={cn("transition-opacity duration-250 ease-in motion-reduce:transition-none", !active && "opacity-0", className)}>
-        <svg viewBox="0 0 1140 2460" className="size-full overflow-visible" aria-hidden>
+        <svg viewBox={`${sky.x} ${sky.y} ${sky.width} ${sky.height}`} className="absolute" style={skyBox} aria-hidden>
           {puffs.map((puff, index) => (
             <g key={puff.at} transform={`translate(${puff.x} ${puff.y}) scale(${puff.size})`}>
               <path data-puff={index} d={puffShape} className="invisible" fill="#fff" stroke="#0c1030" strokeWidth={13} strokeLinejoin="round" />
