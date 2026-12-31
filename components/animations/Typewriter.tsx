@@ -14,7 +14,7 @@ function subscribeReducedMotion(callback: () => void) {
   return () => mq.removeEventListener("change", callback);
 }
 
-export function Typewriter({ words }: { words: string[] }) {
+export function Typewriter({ words, playing }: { words: string[]; playing: boolean }) {
   const reduced = useSyncExternalStore(
     subscribeReducedMotion,
     () => prefersReducedMotion(),
@@ -25,7 +25,7 @@ export function Typewriter({ words }: { words: string[] }) {
   const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || !playing) return;
 
     const current = words[wordIndex];
 
@@ -50,7 +50,7 @@ export function Typewriter({ words }: { words: string[] }) {
       deleting ? DELETE_MS : TYPE_MS,
     );
     return () => clearTimeout(t);
-  }, [text, deleting, wordIndex, words, reduced]);
+  }, [text, deleting, wordIndex, words, reduced, playing]);
 
   return (
     <span className="inline-flex items-baseline">

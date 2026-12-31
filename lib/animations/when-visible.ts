@@ -10,3 +10,16 @@ export function observeOnce(el: Element, onVisible: () => void) {
   observer.observe(el);
   return () => observer.disconnect();
 }
+
+export function observeOnScreen(el: Element, onChange: (onScreen: boolean) => void) {
+  const observer = new IntersectionObserver((entries) => onChange(entries[entries.length - 1].isIntersecting));
+  observer.observe(el);
+  return () => observer.disconnect();
+}
+
+const readable = 400;
+
+export function alreadyRead(el: Element) {
+  const [paint] = performance.getEntriesByName("first-contentful-paint");
+  return paint !== undefined && performance.now() - paint.startTime > readable && el.getBoundingClientRect().top < window.innerHeight;
+}

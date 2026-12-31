@@ -12,7 +12,7 @@ const CONTROL =
 
 const ARROW = cn(CONTROL, "border-l transition-colors duration-200 hover:bg-ink/6 disabled:cursor-default disabled:text-faint-ink disabled:hover:bg-transparent");
 
-export function AwardPhotos({ event, photos }: { event: string; photos: AwardPhoto[] }) {
+export function AwardPhotos({ event, photos, leading }: { event: string; photos: AwardPhoto[]; leading: boolean }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const targetRef = useRef<number | null>(null);
   const [index, setIndex] = useState(0);
@@ -62,7 +62,7 @@ export function AwardPhotos({ event, photos }: { event: string; photos: AwardPho
             aria-label={`${i + 1} of ${count}`}
             className="relative size-full shrink-0 snap-start"
           >
-            <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 490px, 100vw" className="object-cover" />
+            <Image src={photo.src} alt={photo.alt} fill preload={leading && i === 0} sizes="(min-width: 1024px) 490px, 100vw" className="object-cover" />
           </div>
         ))}
       </div>

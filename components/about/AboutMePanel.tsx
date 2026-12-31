@@ -4,6 +4,7 @@ import { Fragment, useRef, type ReactNode } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
+import { useOnScreen } from "@/lib/animations/use-on-screen";
 import { observeOnce } from "@/lib/animations/when-visible";
 import { prefersReducedMotion } from "@/lib/animations/prefers-reduced-motion";
 import { cn } from "@/lib/utils";
@@ -99,6 +100,7 @@ function Runs({ runs }: { runs: AboutRun[] }) {
 
 export function AboutMePanel() {
   const ref = useRef<HTMLDivElement>(null);
+  const onScreen = useOnScreen(ref);
 
   useGSAP(
     () => {
@@ -135,7 +137,7 @@ export function AboutMePanel() {
   );
 
   return (
-    <div ref={ref} className="relative top-(--prose-shift) flex flex-col gap-(--prose-line) text-prose text-ink">
+    <div ref={ref} data-seen={onScreen} className="ambient relative top-(--prose-shift) flex flex-col gap-(--prose-line) text-prose text-ink">
       {aboutMe.map((runs, index) => (
         <p
           key={index}

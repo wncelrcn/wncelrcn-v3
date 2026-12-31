@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
-import { loopWhenDisplayed } from "@/lib/animations/loop-when-displayed";
+import { loopWhenVisible } from "@/lib/animations/loop-when-visible";
 
 const GRIP = "168 88";
 const FEET = "90 144";
@@ -16,7 +16,7 @@ export function BuildMark() {
       const svg = ref.current;
       if (!svg) return;
 
-      return loopWhenDisplayed(svg, () => {
+      return loopWhenVisible(svg, () => {
         const strike = gsap.timeline({ repeat: -1, repeatDelay: 0.2 });
         strike
           .to("[data-hammer]", {
@@ -65,7 +65,7 @@ export function BuildMark() {
             ease: "power2.inOut",
           });
         strike.timeScale(0);
-        gsap.to(strike, { timeScale: 1, duration: 0.6, ease: "power2.inOut" });
+        return [strike, gsap.to(strike, { timeScale: 1, duration: 0.6, ease: "power2.inOut" })];
       });
     },
     { scope: ref },

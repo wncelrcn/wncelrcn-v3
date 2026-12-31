@@ -2,7 +2,8 @@
 
 import { useRef, type ReactNode } from "react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
-import { observeOnce } from "@/lib/animations/when-visible";
+import { useHydrating } from "@/lib/animations/use-hydrating";
+import { alreadyRead, observeOnce } from "@/lib/animations/when-visible";
 import { prefersReducedMotion } from "@/lib/animations/prefers-reduced-motion";
 
 interface ScrollRevealProps {
@@ -14,6 +15,7 @@ interface ScrollRevealProps {
 
 export function ScrollReveal({ children, className, y = 40, delay = 0 }: ScrollRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const hydrating = useHydrating();
 
   useGSAP(
     () => {
@@ -24,6 +26,8 @@ export function ScrollReveal({ children, className, y = 40, delay = 0 }: ScrollR
         gsap.set(el, { opacity: 1, y: 0 });
         return;
       }
+
+      if (hydrating && alreadyRead(el)) return;
 
       gsap.set(el, { opacity: 0, y });
 

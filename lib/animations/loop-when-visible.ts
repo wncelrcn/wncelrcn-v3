@@ -1,8 +1,9 @@
 "use client";
 
 import { gsap } from "@/lib/animations/gsap";
+import { observeOnScreen } from "@/lib/animations/when-visible";
 
-export function loopWhenDisplayed(el: Element, build: () => void) {
+export function loopWhenVisible(el: Element, build: () => gsap.core.Animation[], watched: Element = el) {
   const mm = gsap.matchMedia();
   mm.add(
     {
@@ -12,7 +13,8 @@ export function loopWhenDisplayed(el: Element, build: () => void) {
     },
     (ctx) => {
       if (!ctx.conditions?.motion || el.getClientRects().length === 0) return;
-      build();
+      const loops = build();
+      return observeOnScreen(watched, (onScreen) => loops.forEach((loop) => loop.paused(!onScreen)));
     },
   );
   return () => mm.revert();
