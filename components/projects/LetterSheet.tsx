@@ -67,7 +67,7 @@ const during = (start: number, end: number): CSSProperties => {
 const sheets = {
   tall: {
     viewBox: "0 0 400 560",
-    fit: "xMidYMid slice",
+    fit: "xMidYMin slice",
     left: -200,
     right: 600,
     height: 56,
