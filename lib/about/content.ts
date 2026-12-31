@@ -10,7 +10,6 @@ export interface Company {
   id: string;
   name: string;
   logo: string;
-  contain?: boolean;
   href?: string;
   role: string;
   type: string;
@@ -33,7 +32,6 @@ export const workExperience: Company[] = [
     id: "gotymex",
     name: "GoTymeX",
     logo: "/figma/tymex-logo.png",
-    contain: true,
     href: "https://www.gotyme.com/gotyme-x",
     role: "Fresher AI Engineer",
     type: "Full-time",
@@ -55,7 +53,6 @@ export const workExperience: Company[] = [
     id: "gotyme-bank",
     name: "GoTyme Bank",
     logo: "/figma/gotyme-bank-logo.png",
-    href: "https://www.gotyme.com.ph/",
     role: "AI Engineer Rookie",
     type: "Internship",
     place: "Manila, PH",

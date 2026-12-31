@@ -26,7 +26,7 @@ const gathered: Record<Gather, (side: number) => CSSProperties> = {
   stack: (side) => ({ translate: `calc(var(--aside) + ${side * 3}cqw) 8cqh`, rotate: `${side * 3}deg`, scale: "0.8", opacity: 0, transitionDelay: "0ms, 0ms, 0ms, 380ms" }),
 };
 
-export function ProjectCover({ project, className }: { project: BrandedProject; className?: string }) {
+export function ProjectCover({ project, className }: { project: BrandedProject; className: string }) {
   const { brand, id, title } = project;
   const { puppet } = brand;
   const cover = useRef<HTMLButtonElement>(null);
@@ -133,7 +133,7 @@ export function ProjectCover({ project, className }: { project: BrandedProject; 
             active ? cn("translate-x-(--aside)", rides && "translate-y-[10cqh] scale-84") : laptop ? "translate-y-[22cqh] scale-72" : "translate-y-[30cqh]",
           )}
         >
-          <span className="relative block">
+          <span className="relative">
             <Device kind={brand.device}>
               <Image
                 src={front}

@@ -28,7 +28,7 @@ export function ProjectHighlight({
       <span data-tile-logo className="block size-full">
         <BrandLockup brand={brand} className="size-full [--lockup:min(25cqh,17cqw)]" />
       </span>
-      <span className="absolute right-0 bottom-0 flex size-(--tap) items-center justify-center bg-accent-surface text-ink transition-[clip-path] duration-300 ease-out [clip-path:inset(0)] motion-reduce:transition-none [@media(hover:hover)]:[clip-path:inset(100%_0_0_100%)] [@media(hover:hover)]:group-hover/tile:[clip-path:inset(0)] [@media(hover:hover)]:group-focus-visible/tile:[clip-path:inset(0)]">
+      <span className="absolute right-0 bottom-0 flex size-(--tap) items-center justify-center bg-accent-surface transition-[clip-path] duration-300 ease-out motion-reduce:transition-none [@media(hover:hover)]:[clip-path:inset(100%_0_0_100%)] [@media(hover:hover)]:group-hover/tile:[clip-path:inset(0)] [@media(hover:hover)]:group-focus-visible/tile:[clip-path:inset(0)]">
         <ArrowUpRight className="size-6" strokeWidth={1.5} aria-hidden />
       </span>
     </button>

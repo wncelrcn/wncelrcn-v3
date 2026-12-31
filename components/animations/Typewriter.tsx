@@ -57,7 +57,7 @@ export function Typewriter({ words, playing }: { words: string[]; playing: boole
       <span>{reduced ? words[0] : text}</span>
       <span
         aria-hidden="true"
-        className="animate-blink ml-0.5 inline-block h-[0.85em] w-[3px] translate-y-[0.06em] rounded-full bg-current motion-reduce:hidden"
+        className="animate-blink ml-0.5 h-[0.85em] w-[3px] translate-y-[0.06em] rounded-full bg-current motion-reduce:hidden"
       />
     </span>
   );

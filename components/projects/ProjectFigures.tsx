@@ -15,7 +15,7 @@ export function ProjectFigures({ id, title, media }: { id: ProjectId; title: str
 
   return (
     <div className="absolute inset-0 isolate flex flex-col overflow-hidden" style={{ backgroundColor: ground }}>
-      <BrandPattern id={id} shape="corner" />
+      <BrandPattern id={id} />
       <MediaStage index={index} count={figures.length} onSelect={setIndex}>
         <div className="bg-white p-[2cqw] shadow-[0_14px_30px_-12px_rgb(0_0_0/0.35)]">
           <Image
@@ -25,7 +25,6 @@ export function ProjectFigures({ id, title, media }: { id: ProjectId; title: str
             width={width}
             height={height}
             sizes="(min-width: 768px) 600px, 100vw"
-            className="block"
             style={{ width: `min(76cqw, ${((78 * width) / height).toFixed(1)}cqh)`, height: "auto" }}
           />
         </div>

@@ -76,8 +76,7 @@ export function BuildMark() {
       ref={ref}
       aria-hidden
       viewBox="0 0 260 164"
-      className="mx-[0.12em] inline-block overflow-visible align-[-0.22em] text-ink"
-      style={{ height: "1.15em", width: "auto" }}
+      className="mx-[0.12em] inline-block h-[1.15em] overflow-visible align-[-0.22em]"
     >
       <g data-body fill="currentColor">
         <rect x="29" y="44" width="121" height="76" />

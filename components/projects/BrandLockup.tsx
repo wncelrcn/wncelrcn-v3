@@ -7,7 +7,7 @@ export function BrandLockup({
   className,
 }: {
   brand: ProjectBrand;
-  className?: string;
+  className: string;
 }) {
   const { logo, name } = brand;
 
@@ -29,7 +29,7 @@ export function BrandLockup({
         width={name.width}
         height={name.height}
         sizes="240px"
-        className="h-auto shrink-0"
+        className="shrink-0"
         style={{
           width: `calc(var(--lockup) * ${((logo ? 1.05 : 1.4) * Math.sqrt(name.width / name.height)).toFixed(3)})`,
         }}

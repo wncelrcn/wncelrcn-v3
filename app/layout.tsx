@@ -35,13 +35,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${instrumentSans.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${instrumentSans.variable} ${instrumentSerif.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-svh">
+      <body>
         <div className="sheet bg-blueprint relative isolate flex min-h-svh flex-col">
           <MatGuides />
           <Ruler side="top" />

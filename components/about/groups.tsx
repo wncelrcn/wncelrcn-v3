@@ -20,12 +20,10 @@ const groups = [
 
 function Logo({
   src,
-  contain,
   backing,
   className,
 }: {
   src: string;
-  contain?: boolean;
   backing?: boolean;
   className: string;
 }) {
@@ -36,8 +34,7 @@ function Logo({
       width={140}
       height={140}
       className={cn(
-        "size-[calc(var(--tick)*7)] md:size-(--cell) xl:row-span-1 xl:size-[calc(var(--tick)*3)]",
-        contain ? "object-contain" : "object-cover",
+        "size-[calc(var(--tick)*7)] object-contain md:size-(--cell) xl:row-span-1 xl:size-[calc(var(--tick)*3)]",
         backing && "bg-white p-[4px]",
         className,
       )}
@@ -61,11 +58,9 @@ function Name({ children, className }: { children: ReactNode; className?: string
 function CompanyRow({ company }: { company: Company }) {
   return (
     <li className={cn(ROW, WORK_COLUMNS)}>
-      <Logo src={company.logo} contain={company.contain} className="row-span-4 md:row-span-2" />
+      <Logo src={company.logo} className="row-span-4 md:row-span-2" />
       <Name>{company.name}</Name>
-      <p className="md:col-start-2 md:row-start-2 xl:col-start-auto xl:row-start-auto">
-        {company.role}
-      </p>
+      <p>{company.role}</p>
       <p className="text-muted-ink md:col-start-3 md:row-start-2 md:text-right xl:contents xl:text-left">
         <span>{company.type}</span>
         <span className="xl:hidden">, </span>

@@ -17,7 +17,7 @@ const flightTime = 2.1;
 const puffShape = "M-58 34a36 36 0 0 1 0-72 50 50 0 0 1 94-10 41 41 0 0 1 26 82z";
 const flightCurve = MotionPathPlugin.cacheRawPathMeasurements(MotionPathPlugin.getRawPath(flight));
 const puffs = [0.08, 0.16, 0.5, 0.57, 0.64, 0.71, 0.78, 0.85, 0.91].map((along, index) => {
-  const { x, y } = MotionPathPlugin.getPositionOnPath(flightCurve, along) as { x: number; y: number };
+  const { x, y } = MotionPathPlugin.getPositionOnPath(flightCurve, along);
   const passed = along < 0.5 ? Math.cbrt(along / 4) : 1 - Math.cbrt((1 - along) / 4);
   return { x: Math.round(x), y: Math.round(y) + (index % 2 ? 150 : 205), size: [1.25, 0.8, 1.05][index % 3], at: passed * flightTime };
 });
@@ -74,7 +74,7 @@ const performances: Record<MascotMove, Performance> = {
   },
 };
 
-export function MascotPuppet({ puppet, active, className }: { puppet: Puppet; active: boolean; className?: string }) {
+export function MascotPuppet({ puppet, active, className }: { puppet: Puppet; active: boolean; className: string }) {
   const { body, parts, move } = puppet;
   const root = useRef<HTMLSpanElement>(null);
   const performance = useRef<gsap.core.Timeline>(null);
@@ -97,7 +97,7 @@ export function MascotPuppet({ puppet, active, className }: { puppet: Puppet; ac
 
   if (move === "ride") {
     return (
-      <span ref={root} className={cn("block transition-opacity duration-250 ease-in motion-reduce:transition-none", !active && "opacity-0", className)}>
+      <span ref={root} className={cn("transition-opacity duration-250 ease-in motion-reduce:transition-none", !active && "opacity-0", className)}>
         <svg viewBox="0 0 1140 2460" className="size-full overflow-visible" aria-hidden>
           {puffs.map((puff, index) => (
             <g key={puff.at} transform={`translate(${puff.x} ${puff.y}) scale(${puff.size})`}>
@@ -117,7 +117,7 @@ export function MascotPuppet({ puppet, active, className }: { puppet: Puppet; ac
   return (
     <span
       ref={root}
-      className={cn("block transition-[opacity,translate] duration-250 ease-in motion-reduce:transition-none", !active && "translate-y-[12cqh] opacity-0", className)}
+      className={cn("transition-[opacity,translate] duration-250 ease-in motion-reduce:transition-none", !active && "translate-y-[12cqh] opacity-0", className)}
     >
       <span data-figure className="invisible isolate block origin-bottom">
         {move === "fly" ? (
@@ -137,11 +137,11 @@ export function MascotPuppet({ puppet, active, className }: { puppet: Puppet; ac
             alt=""
             width={body.width}
             height={body.height}
-            className="absolute inset-0 size-full max-w-none"
+            className="absolute inset-0 size-full"
             style={{ transformOrigin: part.pivot }}
           />
         ))}
-        <Image src={body.src} alt="" width={body.width} height={body.height} className="relative h-auto w-full max-w-none" />
+        <Image src={body.src} alt="" width={body.width} height={body.height} className="relative w-full" />
       </span>
     </span>
   );

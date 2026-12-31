@@ -12,8 +12,6 @@
   --color-muted-ink: var(--muted-ink);
   --color-faint-ink: var(--faint-ink);
   --color-spark: var(--spark);
-  --color-border: var(--border);
-  --color-ring: var(--ring);
 
   --text-display: calc(var(--cell) / 0.72);
   --text-display--line-height: calc(var(--cell) * 2);
@@ -76,8 +74,6 @@
   --grid-minor: rgb(0 0 0 / 0.028);
   --guide: rgb(0 0 0 / 0.22);
   --guide-text: rgb(0 0 0 / 0.5);
-  --border: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
 }
 
 :root[data-theme="dark"] {
@@ -93,8 +89,6 @@
   --grid-minor: rgb(255 255 255 / 0.065);
   --guide: rgb(255 255 255 / 0.45);
   --guide-text: rgb(255 255 255 / 0.8);
-  --border: rgb(255 255 255 / 0.3);
-  --ring: #ffffff;
 }
 
 @keyframes wave {
@@ -127,9 +121,6 @@
 @keyframes stream {
   from {
     background-position: 100% 50%;
-  }
-  to {
-    background-position: 0% 50%;
   }
 }
 
@@ -194,17 +185,11 @@
   from {
     stroke-dashoffset: 1;
   }
-  to {
-    stroke-dashoffset: 0;
-  }
 }
 
 @keyframes trace {
   from {
     stroke-dashoffset: 1.1;
-  }
-  to {
-    stroke-dashoffset: 0;
   }
 }
 
@@ -225,10 +210,6 @@
   from {
     opacity: 0;
     transform: translateY(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -254,9 +235,7 @@
   background-image: linear-gradient(90deg, var(--ink) 0% 12%, var(--stream) 25%, var(--ink) 38% 62%, var(--stream) 75%, var(--ink) 88% 100%);
   background-size: 200% 100%;
   background-clip: text;
-  -webkit-background-clip: text;
   color: transparent;
-  -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
 
@@ -342,15 +321,13 @@
 
 @utility ruler-y {
   --from: left;
-  --major: 10px;
-  --minor: 6px;
   --start: var(--grid-top);
   background-image:
     linear-gradient(var(--guide) 1px, transparent 1px),
     repeating-linear-gradient(var(--guide) 0 1px, transparent 1px var(--tick));
   background-size:
-    var(--major) var(--cell),
-    var(--minor) var(--cell);
+    10px var(--cell),
+    6px var(--cell);
   background-position: var(--from) 0 top var(--start);
   background-repeat: repeat-y;
 }
@@ -369,16 +346,12 @@
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
   body {
-    @apply text-ink font-sans;
+    @apply text-ink;
     container-type: inline-size;
     background-color: var(--page);
   }
   html {
-    @apply font-sans;
     background-color: var(--page);
     scrollbar-gutter: stable;
   }
@@ -447,7 +420,6 @@
 
 .scroll-slim::-webkit-scrollbar-track {
   margin-block: 10px;
-  background: transparent;
 }
 
 .scroll-slim::-webkit-scrollbar-thumb {

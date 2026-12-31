@@ -92,7 +92,7 @@ export function ThemeToggle() {
       aria-label="Dark mode"
       aria-checked={theme === "dark"}
       onClick={toggle}
-      className="flex h-full w-[calc(var(--cell)*2)] shrink-0 cursor-pointer items-center justify-center text-ink shadow-[inset_1px_0_0_var(--guide)] hover:bg-ink hover:text-page md:w-cell"
+      className="flex h-full w-[calc(var(--cell)*2)] shrink-0 cursor-pointer items-center justify-center shadow-[inset_1px_0_0_var(--guide)] hover:bg-ink hover:text-page md:w-cell"
     >
       <Moon aria-hidden="true" className="size-6 dark:hidden" strokeWidth={1.5} />
       <Sun aria-hidden="true" className="hidden size-6 dark:block" strokeWidth={1.5} />

@@ -13,7 +13,7 @@ export function CertificationsIndex() {
 
       <div className="mt-cell grid grid-cols-1 gap-cell sm:grid-cols-2 xl:grid-cols-3">
         {certifications.map((certification, index) => (
-          <ScrollReveal key={certification.id} className="h-full" delay={(index % 3) * 0.1} y={20}>
+          <ScrollReveal key={certification.id} delay={(index % 3) * 0.1} y={20}>
             <CertificationCard certification={certification} />
           </ScrollReveal>
         ))}

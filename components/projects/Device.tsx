@@ -55,7 +55,7 @@ export function Watch({ children }: { children: ReactNode }) {
   return (
     <span className="relative flex w-(--watch) flex-col items-center">
       <span className="h-[calc(var(--watch)*0.34)] w-[62%] rounded-t-[calc(var(--watch)*0.1)] bg-linear-to-t from-[#26262b] to-[#3a3a41]" />
-      <span className={cn("relative -my-[calc(var(--watch)*0.07)] block aspect-square w-full rounded-full p-[calc(var(--watch)*0.055)]", metal)}>
+      <span className={cn("relative -my-[calc(var(--watch)*0.07)] aspect-square w-full rounded-full p-[calc(var(--watch)*0.055)]", metal)}>
         <span className="absolute top-1/2 -right-[calc(var(--watch)*0.035)] h-[17%] w-[calc(var(--watch)*0.05)] -translate-y-1/2 rounded-r-[calc(var(--watch)*0.02)] bg-[#5b5b61]" />
         <span className="relative block size-full overflow-hidden rounded-full bg-black">{children}</span>
       </span>

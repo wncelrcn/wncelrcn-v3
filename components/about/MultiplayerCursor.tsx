@@ -105,7 +105,7 @@ export function MultiplayerCursor({ name, color, label, owner, visit, start, sto
   return (
     <span
       ref={ref}
-      className="absolute origin-top-left max-[1400px]:scale-80"
+      className="absolute max-[1400px]:scale-80"
       style={{ left: `${start.x}%`, top: `${start.y}%`, opacity: visit ? 0 : 1, color: label }}
     >
       <MousePointer2 className="absolute -top-[3px] -left-[3px] size-6 drop-shadow-sm" style={{ fill: color }} strokeWidth={1.75} />

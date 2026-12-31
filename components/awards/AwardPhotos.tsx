@@ -8,7 +8,7 @@ import type { AwardPhoto } from "@/lib/awards";
 import { cn } from "@/lib/utils";
 
 const CONTROL =
-  "relative flex size-(--tap) shrink-0 cursor-pointer items-center justify-center border-(--guide) text-ink focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-ink";
+  "relative flex size-(--tap) shrink-0 cursor-pointer items-center justify-center border-(--guide) focus-visible:z-10 focus-visible:-outline-offset-4";
 
 const ARROW = cn(CONTROL, "border-l transition-colors duration-200 hover:bg-ink/6 disabled:cursor-default disabled:text-faint-ink disabled:hover:bg-transparent");
 
@@ -52,7 +52,7 @@ export function AwardPhotos({ event, photos, leading }: { event: string; photos:
         onScrollEnd={() => {
           targetRef.current = null;
         }}
-        className="flex aspect-7/5 w-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex aspect-7/5 snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {photos.map((photo, i) => (
           <div

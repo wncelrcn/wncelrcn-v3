@@ -6,14 +6,14 @@ export function Doodle({
   width,
   height,
   rotate,
-  offsetY = 0,
+  offsetY,
 }: {
   children: ReactNode;
   delay: number;
   width: number;
   height: number;
   rotate: number;
-  offsetY?: number;
+  offsetY: number;
 }) {
   return (
     <span

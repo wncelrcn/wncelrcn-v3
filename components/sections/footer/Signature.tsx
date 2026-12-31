@@ -57,10 +57,9 @@ function Word({
       data-signature
       y={baseline}
       textLength={fit}
-      lengthAdjust={fit ? "spacing" : undefined}
       fontSize={FONT_SIZE}
       strokeLinejoin="round"
-      className="fill-accent-surface stroke-ink stroke-6 font-sans font-semibold [paint-order:stroke] md:stroke-4"
+      className="fill-accent-surface stroke-ink stroke-6 font-semibold [paint-order:stroke] md:stroke-4"
     >
       {[...children].map((letter, index) => (
         <tspan
@@ -109,7 +108,7 @@ export function Signature() {
       ))}
       <Container>
         <div className="relative" onPointerLeave={() => setSelection(null)}>
-          <svg viewBox="0 0 1000 500" className="block w-full overflow-visible [clip-path:inset(-4px)] md:hidden">
+          <svg viewBox="0 0 1000 500" className="overflow-visible [clip-path:inset(-4px)] md:hidden">
             <Word baseline={200} onSelect={setSelection}>
               Wince
             </Word>
@@ -117,7 +116,7 @@ export function Signature() {
               Larcen
             </Word>
           </svg>
-          <svg viewBox="0 0 1700 200" className="hidden w-full overflow-visible [clip-path:inset(-4px)] md:block">
+          <svg viewBox="0 0 1700 200" className="hidden overflow-visible [clip-path:inset(-4px)] md:block">
             <Word baseline={200} fit={1700} onSelect={setSelection}>
               Wince Larcen
             </Word>
