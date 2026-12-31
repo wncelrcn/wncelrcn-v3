@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState, type ReactNode } from "react";
+import Image from "next/image";
 import { Section } from "@/components/layout/Section";
 import { ScrollReveal } from "@/components/animations/ScrollReveal";
 import { useOnScreen } from "@/lib/animations/use-on-screen";
@@ -38,12 +39,26 @@ function TabButton({
   );
 }
 
+function Portrait() {
+  return (
+    <div className="plate relative mx-auto mb-cell size-[calc(var(--cell)*4)] overflow-hidden min-[480px]:size-[calc(var(--cell)*5)] md:hidden">
+      <Image
+        src="/wince-larcen.jpg"
+        alt="Wince Larcen M. Rivano in a graduation gown"
+        fill
+        sizes="(min-width: 480px) 360px, 240px"
+        className="origin-[52%_31%] scale-150 object-cover"
+      />
+    </div>
+  );
+}
+
 function Greeting() {
   const ref = useRef<HTMLDivElement>(null);
   const onScreen = useOnScreen(ref);
 
   return (
-    <div ref={ref} data-seen={onScreen} className="ambient">
+    <div ref={ref} data-seen={onScreen} className="ambient max-md:text-center max-md:text-balance">
       <h2 className="text-title font-medium">
         Hi, I&rsquo;m Wince Larcen M. Rivano!{" "}
         <span
@@ -72,6 +87,7 @@ export function About() {
   return (
     <Section id="about">
       <ScrollReveal className="md:ml-[calc(var(--cell)*2)] md:min-h-[calc(var(--cell)*2)]" y={20}>
+        <Portrait />
         <Greeting />
       </ScrollReveal>
 

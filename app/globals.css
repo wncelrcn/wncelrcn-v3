@@ -299,10 +299,10 @@
   --hero-height: round(down, 100svh - var(--grid-top), var(--cell));
   --hero-top: calc(max(0px, round(var(--hero-height) * 0.2 - var(--cell) / 2, var(--cell))) + var(--cell) / 2);
   --arc: max(0px, min(var(--cell), (var(--hero-height) - var(--hero-top) - var(--cell) * 4) / 4.5));
-  min-height: var(--hero-height);
   padding-block: var(--hero-top) calc(var(--cell) / 2);
 
   @variant md {
+    min-height: var(--hero-height);
     --hero-top: calc(max(0px, round(down, (var(--hero-height) - var(--cell) * 7) / 2, var(--cell))) + var(--cell) / 2);
   }
 }
