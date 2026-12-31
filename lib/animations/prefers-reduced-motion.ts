@@ -1,8 +1,3 @@
-export function prefersReducedMotion(
-  matchMedia: typeof window.matchMedia | undefined = typeof window !== "undefined"
-    ? window.matchMedia
-    : undefined,
-): boolean {
-  if (!matchMedia) return false;
+export function prefersReducedMotion(matchMedia = window.matchMedia): boolean {
   return matchMedia("(prefers-reduced-motion: reduce)").matches;
 }

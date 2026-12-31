@@ -13,7 +13,7 @@ export function Ruler({ side }: { side: "top" | "bottom" }) {
       aria-hidden="true"
       className={cn(
         LAYER,
-        "ruler-x relative hidden h-7 shrink-0 overflow-hidden border-(--guide) md:block",
+        "ruler-x relative hidden h-7 overflow-hidden border-(--guide) md:block",
         side === "top" ? "border-b" : "border-t [--from:bottom]",
       )}
     >

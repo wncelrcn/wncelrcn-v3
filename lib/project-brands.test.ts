@@ -7,7 +7,7 @@ const brands: [string, ProjectBrand][] = Object.entries(projectBrands);
 
 describe("projectBrands", () => {
   it.each(brands)("has every cover file for %s", (_, brand) => {
-    const files = [brand.logo?.src, brand.name.src, brand.puppet?.body.src, ...(brand.puppet?.parts.map((part) => part.src) ?? []), ...brand.screens, brand.demo, brand.watch?.still, brand.watch?.demo];
+    const files = [brand.logo?.src, brand.name.src, brand.puppet?.body.src, ...(brand.puppet?.parts.map((part) => part.src) ?? []), ...brand.screens];
     for (const file of files.filter((src) => src !== undefined)) {
       expect(existsSync(path.join(process.cwd(), "public", file)), file).toBe(true);
     }

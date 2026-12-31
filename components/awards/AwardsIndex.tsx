@@ -13,17 +13,17 @@ export function AwardsIndex() {
 
       <div className="mt-cell shadow-[0_1px_0_var(--guide)]">
         {awards.map((award, index) => (
-          <ScrollReveal key={award.id} delay={index * 0.08} y={20}>
-            <article className="flex flex-col gap-y-tick py-cell shadow-[inset_0_1px_0_var(--guide)] lg:flex-row lg:items-stretch lg:gap-x-cell">
+          <ScrollReveal key={award.event} delay={index * 0.08} y={20}>
+            <article className="flex flex-col gap-y-tick py-cell shadow-[inset_0_1px_0_var(--guide)] lg:flex-row lg:gap-x-cell">
               <p className="shrink-0 font-serif text-entry italic text-muted-ink lg:w-[calc(var(--cell)*2)] lg:leading-[calc(var(--tick)*3)] lg:whitespace-nowrap">
                 {award.when}
               </p>
               <div className="flex min-w-0 flex-1 flex-col justify-between gap-tick">
-                <div className="flex flex-col">
-                  <h2 className="text-[clamp(1.5rem,2.4vw,34px)] leading-[calc(var(--tick)*5)] font-medium tracking-[-0.01em] md:leading-[calc(var(--tick)*3)] text-ink">
+                <div>
+                  <h2 className="text-[clamp(1.5rem,2.4vw,34px)] leading-[calc(var(--tick)*5)] font-medium tracking-[-0.01em] md:leading-[calc(var(--tick)*3)]">
                     {award.event}
                   </h2>
-                  <p className="font-serif text-subtitle italic text-ink">
+                  <p className="font-serif text-subtitle italic">
                     {award.place}
                   </p>
                 </div>

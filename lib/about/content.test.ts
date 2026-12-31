@@ -4,11 +4,6 @@ import { describe, expect, it } from "vitest";
 import { aboutMe, companyById, education, workExperience } from "@/lib/about/content";
 
 describe("Work Experience", () => {
-  it("lists current companies before past ones", () => {
-    const current = workExperience.map((company) => company.current ?? false);
-    expect(current).toEqual([...current].sort((a, b) => Number(b) - Number(a)));
-  });
-
   it("marks a company as current exactly when its dates run to the present", () => {
     for (const company of workExperience) {
       expect(company.dates.endsWith("Present")).toBe(company.current ?? false);

@@ -8,7 +8,7 @@ export function shouldResetDevCache(recorded, cacheExists, root) {
   return recorded !== root;
 }
 
-export async function ensureDevCache(root) {
+async function ensureDevCache(root) {
   const devDir = path.join(root, ".next", "dev");
   const markerPath = path.join(devDir, "project-root");
   const cacheDir = path.join(devDir, "cache", "turbopack");

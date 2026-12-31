@@ -16,11 +16,6 @@ describe("certifications", () => {
     }
   });
 
-  it("uses unique ids", () => {
-    const ids = certifications.map((certification) => certification.id);
-    expect(new Set(ids).size).toBe(ids.length);
-  });
-
   it("gives every certification its own link", () => {
     const hrefs = certifications.map((certification) => certification.href);
     for (const href of hrefs) expect(href).toMatch(/^(https:\/\/|\/certificates\/.+\.pdf$)/);

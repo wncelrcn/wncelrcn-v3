@@ -3,8 +3,7 @@ export interface AwardPhoto {
   alt: string;
 }
 
-export interface Award {
-  id: string;
+interface Award {
   when: string;
   event: string;
   place: string;
@@ -14,7 +13,6 @@ export interface Award {
 
 export const awards: Award[] = [
   {
-    id: "graduation",
     when: "Dec 2026",
     event: "Mapúa Malayan Colleges Laguna",
     place: "Summa Cum Laude",
@@ -36,7 +34,6 @@ export const awards: Award[] = [
     ],
   },
   {
-    id: "asean-ai-hackathon",
     when: "Jul 2026",
     event: "ASEAN AI Hackathon",
     place: "Top 16 Finalist",
@@ -62,7 +59,6 @@ export const awards: Award[] = [
     ],
   },
   {
-    id: "ship-or-be-shipped",
     when: "Dec 2025",
     event: "Ship or Be Shipped Hackathon",
     place: "Bounty Winner",
@@ -80,7 +76,6 @@ export const awards: Award[] = [
     ],
   },
   {
-    id: "byte-forward",
     when: "Oct 2025",
     event: "Byte Forward Hackathon",
     place: "South Luzon Champion, National Top 6",
@@ -106,7 +101,6 @@ export const awards: Award[] = [
     ],
   },
   {
-    id: "warframes",
     when: "Mar 2025",
     event: "UPLB Warframes: Web Design Competition",
     place: "3rd Place",
@@ -124,7 +118,6 @@ export const awards: Award[] = [
     ],
   },
   {
-    id: "codechum",
     when: "Nov 2024",
     event: "CodeChum National Programming Challenge",
     place: "5th Place, Group Stage 3",

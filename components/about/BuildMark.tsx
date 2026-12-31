@@ -27,7 +27,6 @@ export function BuildMark() {
           })
           .to("[data-hammer]", {
             rotation: 96,
-            svgOrigin: GRIP,
             duration: 0.18,
             ease: "power3.in",
           })
@@ -43,24 +42,21 @@ export function BuildMark() {
           )
           .to("[data-hammer]", {
             rotation: 86,
-            svgOrigin: GRIP,
             duration: 0.08,
             ease: "power2.out",
           })
           .to("[data-eyes]", {
             scaleY: 1,
-            svgOrigin: EYES,
             duration: 0.14,
             ease: "power2.out",
           })
           .to(
             "[data-body]",
-            { scaleY: 1, svgOrigin: FEET, duration: 0.24, ease: "power2.out" },
+            { scaleY: 1, duration: 0.24, ease: "power2.out" },
             "<",
           )
           .to("[data-hammer]", {
             rotation: 0,
-            svgOrigin: GRIP,
             duration: 0.5,
             ease: "power2.inOut",
           });
@@ -76,8 +72,7 @@ export function BuildMark() {
       ref={ref}
       aria-hidden
       viewBox="0 0 260 164"
-      className="mx-[0.12em] inline-block overflow-visible align-[-0.22em] text-ink"
-      style={{ height: "1.15em", width: "auto" }}
+      className="mx-[0.12em] inline-block h-[1.15em] overflow-visible align-[-0.22em]"
     >
       <g data-body fill="currentColor">
         <rect x="29" y="44" width="121" height="76" />

@@ -26,7 +26,7 @@ const gathered: Record<Gather, (side: number) => CSSProperties> = {
   stack: (side) => ({ translate: `calc(var(--aside) + ${side * 3}cqw) 8cqh`, rotate: `${side * 3}deg`, scale: "0.8", opacity: 0, transitionDelay: "0ms, 0ms, 0ms, 380ms" }),
 };
 
-export function ProjectCover({ project, className }: { project: BrandedProject; className?: string }) {
+export function ProjectCover({ project, className }: { project: BrandedProject; className: string }) {
   const { brand, id, title } = project;
   const { puppet } = brand;
   const cover = useRef<HTMLButtonElement>(null);
@@ -93,8 +93,8 @@ export function ProjectCover({ project, className }: { project: BrandedProject; 
       <BrandPattern id={id} />
       <span
         className={cn(
-          "absolute inset-0 [--aside:0px] [--laptop:min(88cqw,132cqh)] [--lockup:min(12cqh,13cqw)] [--phone:min(88cqh,170cqw)] [--spread:min(var(--phone)*0.42,37cqw)]",
-          puppet && !rides && (brand.watch ? "[--aside:-3cqw]" : "[--aside:12cqw]"),
+          "absolute inset-0 [--laptop:min(88cqw,132cqh)] [--lockup:min(12cqh,13cqw)] [--phone:min(88cqh,170cqw)] [--spread:min(var(--phone)*0.42,37cqw)]",
+          !puppet || rides ? "[--aside:0px]" : brand.watch ? "[--aside:-3cqw]" : "[--aside:12cqw]",
           !laptop && "wide:[--aside:20cqw] wide:[--lockup:min(14cqh,12cqw)] wide:[--phone:92cqh] wide:[--spread:min(var(--phone)*0.44,31cqw)]",
         )}
       >
@@ -133,7 +133,7 @@ export function ProjectCover({ project, className }: { project: BrandedProject; 
             active ? cn("translate-x-(--aside)", rides && "translate-y-[10cqh] scale-84") : laptop ? "translate-y-[22cqh] scale-72" : "translate-y-[30cqh]",
           )}
         >
-          <span className="relative block">
+          <span className="relative">
             <Device kind={brand.device}>
               <Image
                 src={front}

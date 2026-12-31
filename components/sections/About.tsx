@@ -30,7 +30,7 @@ function TabButton({
       onClick={onClick}
       className={cn(
         "inline-flex min-h-10 items-center whitespace-nowrap transition-[color,scale] active:scale-[0.96]",
-        active ? "text-ink" : "text-faint-ink hover:text-muted-ink",
+        !active && "text-faint-ink hover:text-muted-ink",
       )}
     >
       {children}

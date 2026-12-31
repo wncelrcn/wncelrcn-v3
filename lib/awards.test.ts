@@ -10,9 +10,9 @@ describe("awards", () => {
     expect(months).toEqual([...months].sort((a, b) => b - a));
   });
 
-  it("gives every award a unique id", () => {
-    const ids = awards.map((award) => award.id);
-    expect(new Set(ids).size).toBe(ids.length);
+  it("gives every award a unique event name", () => {
+    const events = awards.map((award) => award.event);
+    expect(new Set(events).size).toBe(events.length);
   });
 
   it("shows at least one photo for every award", () => {

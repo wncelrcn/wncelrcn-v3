@@ -1,10 +1,4 @@
-export interface SocialLink {
-  label: string;
-  href: string;
-  icon: string;
-}
-
-export const socials: SocialLink[] = [
+export const socials = [
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/wincelarcen",

@@ -20,13 +20,7 @@ export function ScrollReveal({ children, className, y = 40, delay = 0 }: ScrollR
   useGSAP(
     () => {
       const el = ref.current;
-      if (!el) return;
-
-      if (prefersReducedMotion()) {
-        gsap.set(el, { opacity: 1, y: 0 });
-        return;
-      }
-
+      if (!el || prefersReducedMotion()) return;
       if (hydrating && alreadyRead(el)) return;
 
       gsap.set(el, { opacity: 0, y });

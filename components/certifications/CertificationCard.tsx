@@ -5,7 +5,7 @@ function IssuerMark({ issuer }: { issuer: Issuer }) {
   const { src, width, height } = issuerLogos[issuer];
   const mask = `url("${src}") center / contain no-repeat`;
 
-  return <span className="block bg-ink" style={{ width, height, mask, WebkitMask: mask }} />;
+  return <span className="bg-ink" style={{ width, height, mask, WebkitMask: mask }} />;
 }
 
 export function CertificationCard({ certification }: { certification: Certification }) {

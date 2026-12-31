@@ -22,7 +22,7 @@ export function Snap({ children }: { children: ReactNode }) {
 
   return (
     <div>
-      <div ref={ref} className="flow-root">
+      <div ref={ref}>
         {children}
       </div>
     </div>

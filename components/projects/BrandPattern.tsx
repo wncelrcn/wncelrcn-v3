@@ -39,7 +39,7 @@ const patterns: Record<Exclude<ProjectId, "kusho">, ReactNode> = {
       <path d="M60 70 215 60 318 118 410 44 588 58 690 140 728 300M60 70 92 320 40 470" fill="none" stroke="#fff" strokeOpacity={0.22} strokeWidth={1.5} />
       {sky.map(([x, y, size], index) => (
         <g key={`${x}-${y}`} transform={`translate(${x} ${y}) scale(${size * 1.9})`}>
-          <path d={star} fill="#fff" className="animate-twinkle" style={delay((index * 1.7) % 5)} />
+          <path d={star} fill="#fff" className="animate-twinkle" style={delay(index * 1.7)} />
         </g>
       ))}
     </>
@@ -67,7 +67,7 @@ const patterns: Record<Exclude<ProjectId, "kusho">, ReactNode> = {
           return (
             <g key={line}>
               <path d={line} stroke="#cdbff2" />
-              <path d={line} stroke="#7a55d6" strokeWidth={3} pathLength={1} strokeDasharray="0.12 1.88" className="animate-signal" style={delay((index * 1.9) % 6)} />
+              <path d={line} stroke="#7a55d6" strokeWidth={3} pathLength={1} strokeDasharray="0.12 1.88" className="animate-signal" style={delay(index * 1.9)} />
             </g>
           );
         })}

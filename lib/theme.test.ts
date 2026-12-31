@@ -19,12 +19,10 @@ function runScript({
   saved = null,
   systemPrefersDark = false,
   storageThrows = false,
-  matchMediaThrows = false,
 }: {
   saved?: string | null;
   systemPrefersDark?: boolean;
   storageThrows?: boolean;
-  matchMediaThrows?: boolean;
 }) {
   const document = { documentElement: { dataset: {} as { theme?: string } } };
   const localStorage = {
@@ -34,7 +32,6 @@ function runScript({
     },
   };
   const matchMedia = (query: string) => {
-    if (matchMediaThrows) throw new Error("unsupported");
     return { matches: systemPrefersDark && query === "(prefers-color-scheme: dark)" };
   };
   new Function("document", "localStorage", "matchMedia", themeScript)(
@@ -58,9 +55,5 @@ describe("themeScript", () => {
 
   it("follows the system when storage throws", () => {
     expect(runScript({ storageThrows: true, systemPrefersDark: true })).toBe("dark");
-  });
-
-  it("falls back to light when matchMedia throws", () => {
-    expect(runScript({ matchMediaThrows: true })).toBe("light");
   });
 });

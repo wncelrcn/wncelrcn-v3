@@ -29,7 +29,7 @@ export function SelectionFrame({ children }: { children: ReactNode }) {
       {children}
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-0 border-[1.5px] border-spark font-sans text-xs leading-none font-medium text-accent-surface"
+        className="pointer-events-none absolute inset-0 border-[1.5px] border-spark text-xs leading-none font-medium text-accent-surface"
       >
         <SelectionHandles className="border-spark" />
         {size && (
@@ -40,7 +40,7 @@ export function SelectionFrame({ children }: { children: ReactNode }) {
       </span>
       <span
         aria-hidden
-        className="pointer-events-none absolute inset-0 z-10 font-sans text-xs leading-none font-medium tracking-normal"
+        className="pointer-events-none absolute inset-0 z-10 text-xs leading-none font-medium"
       >
         {multiplayers.map((player) => (
           <MultiplayerCursor key={player.name} {...player} />

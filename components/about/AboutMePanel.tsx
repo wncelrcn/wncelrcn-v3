@@ -1,13 +1,12 @@
 "use client";
 
-import { Fragment, useRef, type ReactNode } from "react";
+import { Fragment, useRef } from "react";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/animations/gsap";
 import { useOnScreen } from "@/lib/animations/use-on-screen";
 import { observeOnce } from "@/lib/animations/when-visible";
 import { prefersReducedMotion } from "@/lib/animations/prefers-reduced-motion";
-import { cn } from "@/lib/utils";
 import { BuildMark } from "@/components/about/BuildMark";
 import { SelectionFrame } from "@/components/about/SelectionFrame";
 import {
@@ -17,10 +16,6 @@ import {
   type Company,
 } from "@/lib/about/content";
 
-function Em({ children }: { children: ReactNode }) {
-  return <em className="animate-stream font-serif leading-none italic text-stream">{children}</em>;
-}
-
 function CompanyMention({ company }: { company: Company }) {
   const logo = (
     <Image
@@ -29,10 +24,7 @@ function CompanyMention({ company }: { company: Company }) {
       width={50}
       height={50}
       data-about-logo
-      className={cn(
-        "mr-[0.3em] ml-[0.1em] inline-block size-[1.25em] align-[-0.3em]",
-        company.contain ? "object-contain" : "object-cover",
-      )}
+      className="mr-[0.3em] ml-[0.1em] inline-block size-[1.25em] object-contain align-[-0.3em]"
     />
   );
 
@@ -80,9 +72,9 @@ function Runs({ runs }: { runs: AboutRun[] }) {
         return <Fragment key={index}>{run.text}</Fragment>;
       case "em": {
         const em = (
-          <Em key={index}>
+          <em key={index} className="animate-stream font-serif leading-none text-stream">
             {run.text}
-          </Em>
+          </em>
         );
         return run.frame ? <SelectionFrame key={index}>{em}</SelectionFrame> : em;
       }
@@ -105,18 +97,11 @@ export function AboutMePanel() {
   useGSAP(
     () => {
       const el = ref.current;
-      if (!el) return;
+      if (!el || prefersReducedMotion()) return;
 
       const lines = el.querySelectorAll("[data-about-line]");
       const logos = el.querySelectorAll("[data-about-logo]");
       const underlines = el.querySelectorAll("[data-about-underline]");
-
-      if (prefersReducedMotion()) {
-        gsap.set(lines, { opacity: 1, y: 0 });
-        gsap.set(logos, { opacity: 1, scale: 1, rotation: 0 });
-        gsap.set(underlines, { scaleX: 1 });
-        return;
-      }
 
       gsap.set(lines, { opacity: 0, y: 16 });
       gsap.set(logos, { opacity: 0, scale: 0.6, rotation: -12 });
@@ -137,7 +122,7 @@ export function AboutMePanel() {
   );
 
   return (
-    <div ref={ref} data-seen={onScreen} className="ambient relative top-(--prose-shift) flex flex-col gap-(--prose-line) text-prose text-ink">
+    <div ref={ref} data-seen={onScreen} className="ambient relative top-(--prose-shift) flex flex-col gap-(--prose-line) text-prose">
       {aboutMe.map((runs, index) => (
         <p
           key={index}

@@ -48,7 +48,6 @@ export function Gears({ delay }: { delay: number }) {
       viewBox="0 0 208.54 176.661"
       fill="none"
       overflow="visible"
-      className="block"
       style={{ height: "1em", width: "1.1805em" }}
     >
       <g stroke="currentColor" strokeWidth={3}>

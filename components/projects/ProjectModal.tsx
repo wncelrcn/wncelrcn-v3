@@ -93,7 +93,6 @@ export function ProjectModal({
     <dialog
       ref={dialogRef}
       onClose={() => {
-        exitingRef.current = false;
         timelineRef.current = null;
         onClose();
       }}
@@ -107,7 +106,7 @@ export function ProjectModal({
       onClick={(event) => {
         if (event.target === event.currentTarget && pressedBackdropRef.current) requestClose();
       }}
-      className="project-modal fixed inset-0 z-[80] m-0 h-full max-h-none w-full max-w-none bg-transparent p-4 open:flex open:items-center open:justify-center"
+      className="project-modal h-full max-h-none w-full max-w-none bg-transparent p-4 open:flex open:items-center open:justify-center"
       aria-labelledby={project ? `project-modal-${project.id}` : undefined}
     >
       {project ? (
@@ -124,7 +123,7 @@ export function ProjectModal({
           >
             <X className="size-6" />
           </button>
-          <div className="scroll-slim flex min-h-0 flex-col gap-cell overflow-y-auto overscroll-contain p-cell pr-[calc(var(--cell)-14px)]">
+          <div className="scroll-slim flex flex-col gap-cell overflow-y-auto overscroll-contain p-cell pr-[calc(var(--cell)-14px)]">
             <h2
               data-modal-chunk
               id={`project-modal-${project.id}`}
@@ -138,7 +137,7 @@ export function ProjectModal({
             <p data-modal-chunk className="text-lead whitespace-pre-line text-pretty">
               {project.description}
             </p>
-            <ul data-modal-chunk className="flex flex-col">
+            <ul data-modal-chunk>
               {project.links.map((link) => {
                 const Icon = LINK_ICONS[link.kind];
                 return (
@@ -147,7 +146,7 @@ export function ProjectModal({
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2.5 font-serif text-base italic underline decoration-solid underline-offset-4 transition-[opacity,scale] hover:opacity-70 active:scale-[0.96]"
+                      className="inline-flex items-center gap-2.5 font-serif text-base italic underline underline-offset-4 transition-[opacity,scale] hover:opacity-70 active:scale-[0.96]"
                     >
                       <Icon className="size-6" strokeWidth={1.5} aria-hidden />
                       {projectLinkLabel(link)}
@@ -172,7 +171,7 @@ function MediaWell({ project }: { project: Project }) {
     <div
       data-modal-media
       className={cn(
-        "relative order-first shrink-0 bg-ink/25 md:order-none md:h-full md:max-h-none md:min-h-[min(round(up,560px,var(--cell)),calc(90dvh-2rem))]",
+        "relative order-first md:order-none md:h-full md:max-h-none md:min-h-[min(round(up,560px,var(--cell)),calc(90dvh-2rem))]",
         media.kind === "figures" ? "h-[54svh] max-h-[460px]" : "h-[46svh] max-h-[400px]",
       )}
     >

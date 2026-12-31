@@ -7,4 +7,4 @@ export function resolveTheme(saved: string | null, systemPrefersDark: boolean): 
   return systemPrefersDark ? "dark" : "light";
 }
 
-export const themeScript = `(function(){var t="light";try{var s=null;try{s=localStorage.getItem("${THEME_STORAGE_KEY}")}catch(e){}t=s==="light"||s==="dark"?s:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}catch(e){}document.documentElement.dataset.theme=t})()`;
+export const themeScript = `(function(){var s=null;try{s=localStorage.getItem("${THEME_STORAGE_KEY}")}catch(e){}document.documentElement.dataset.theme=s==="light"||s==="dark"?s:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"})()`;

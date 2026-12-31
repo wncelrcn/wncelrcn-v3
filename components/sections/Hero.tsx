@@ -54,7 +54,7 @@ export function Hero() {
           <HeroTokens tokens={heroTokens} frames={doodleFrames.mobile} />
         </h1>
 
-        <h1 className="-ml-[0.04em] hidden w-fit text-display font-medium tracking-[-0.01em] md:block">
+        <h1 className="-ml-[0.04em] hidden text-display font-medium tracking-[-0.01em] md:block">
           {desktopLines.map((line) => (
             <span key={line[0]} className="block whitespace-nowrap">
               <HeroTokens tokens={line} frames={doodleFrames.desktop} />{" "}

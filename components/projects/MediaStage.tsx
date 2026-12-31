@@ -32,7 +32,7 @@ export function MediaStage({ index, count, onSelect, className, children }: Medi
 
   return (
     <div
-      className="min-h-0 w-full flex-1 touch-pan-y @container-size"
+      className="flex-1 touch-pan-y @container-size"
       onTouchStart={(event) => {
         touch.current = event.touches[0].clientX;
       }}

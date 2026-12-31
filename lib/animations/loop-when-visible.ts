@@ -9,7 +9,6 @@ export function loopWhenVisible(el: Element, build: () => gsap.core.Animation[],
     {
       motion: "(prefers-reduced-motion: no-preference)",
       desktop: "(min-width: 768px)",
-      mobile: "(max-width: 767px)",
     },
     (ctx) => {
       if (!ctx.conditions?.motion || el.getClientRects().length === 0) return;
