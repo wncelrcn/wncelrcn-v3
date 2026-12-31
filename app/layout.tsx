@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
+import { siteUrl } from "@/lib/site-routes";
 import { themeScript } from "@/lib/theme";
 import { MatGuides, Ruler } from "@/components/layout/MatGuides";
 import { Nav } from "@/components/sections/Nav";
@@ -19,12 +20,15 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: "Wince Larcen Rivano | AI Engineer",
     template: "%s | Wince Larcen Rivano",
   },
   description:
     "I turn great ideas into things people actually use. Portfolio of Wince Larcen M. Rivano, AI Engineer.",
+  alternates: { canonical: "./" },
+  openGraph: { type: "website", siteName: "Wince Larcen Rivano", url: "./" },
 };
 
 export default function RootLayout({
