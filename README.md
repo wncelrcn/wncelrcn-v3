@@ -30,4 +30,4 @@ Made with Next.js, Tailwind CSS, and GSAP. Set in Instrument Sans and Instrument
 - Instagram: [@wince.lrcn](https://www.instagram.com/wince.lrcn)
 - TikTok: [@wncelrcn_dev](https://www.tiktok.com/@wncelrcn_dev)
 
-&copy; Wince Larcen Rivano 2026
+&copy; Wince Larcen Rivano 2027
